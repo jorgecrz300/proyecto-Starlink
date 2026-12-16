@@ -41,7 +41,7 @@ body { display: flex; min-height: 100dvh; }
   }
 }
 
-.main { flex: 1; display: flex; flex-direction: column; min-width: 0; min-height: 100dvh; }
+.main { flex: 1; display: flex; flex-direction: column; min-width: 0; min-height: 100dvh; position: relative; }
 
 .topbar { display: flex; align-items: center; padding: 12px 16px 8px; gap: 12px; flex-shrink: 0; }
 @media (min-width: 900px) { .topbar { display: none; } }
@@ -52,6 +52,22 @@ body { display: flex; min-height: 100dvh; }
 }
 .burger span { display: block; width: 18px; height: 2px; background: #1a1814; border-radius: 2px; }
 .topbar h1 { margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
+
+/* Esfera pequeña superior derecha */
+.mini-sphere {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  width: 72px;
+  height: 72px;
+  z-index: 5;
+  display: none;
+  pointer-events: none;
+}
+.mini-sphere.show { display: block; }
+@media (min-width: 900px) {
+  .mini-sphere { top: 24px; right: 32px; width: 88px; height: 88px; }
+}
 
 .menu {
   position: fixed; inset: 0; background: rgba(26,24,20,.4); z-index: 20;
@@ -161,6 +177,10 @@ textarea { min-height: 100px; resize: vertical; }
       <h1 id="page-title">Tiago</h1>
     </div>
 
+    <div class="mini-sphere" id="mini-sphere">
+      <canvas id="mini-wheel"></canvas>
+    </div>
+
     <div class="menu" id="menu">
       <div class="menu-panel">
         <h2>Secciones</h2>
@@ -245,6 +265,8 @@ const menu = document.getElementById("menu");
 document.getElementById("burger").onclick = () => menu.classList.toggle("open");
 menu.onclick = (e) => { if (e.target === menu) menu.classList.remove("open"); };
 
+const miniSphere = document.getElementById("mini-sphere");
+
 function setSection(id, title) {
   document.querySelectorAll(".section").forEach(s => s.classList.remove("on"));
   document.getElementById("sec-" + id).classList.add("on");
@@ -253,113 +275,113 @@ function setSection(id, title) {
   document.querySelectorAll(".menu-item, .side-item").forEach(b => b.classList.remove("on"));
   document.querySelectorAll(`[data-section="${id}"]`).forEach(b => b.classList.add("on"));
   menu.classList.remove("open");
+
+  // Mostrar mini esfera solo fuera de inicio
+  miniSphere.classList.toggle("show", id !== "inicio");
 }
 document.querySelectorAll(".menu-item, .side-item").forEach(btn => {
   btn.onclick = () => setSection(btn.dataset.section, btn.childNodes[0].textContent.trim());
 });
 
-// ===== Esfera naranja + líquido negro que hierve =====
-const wheel = document.getElementById("wheel");
-const wctx = wheel.getContext("2d");
+// ===== Esfera naranja + líquido negro =====
 let speaking = false;
 let energy = 0;
 let time = 0;
 
-function setSpeaking(on) {
-  speaking = on;
-}
+function setSpeaking(on) { speaking = on; }
 
-function drawSphere() {
+function drawSphereOn(canvas, size) {
+  const ctx = canvas.getContext("2d");
   const dpr = Math.min(devicePixelRatio || 1, 2);
-  const S = wheel.clientWidth || 240;
-  if (wheel.width !== Math.floor(S * dpr)) {
-    wheel.width = wheel.height = Math.floor(S * dpr);
+  if (canvas.width !== Math.floor(size * dpr)) {
+    canvas.width = canvas.height = Math.floor(size * dpr);
   }
-  wctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  wctx.clearRect(0, 0, S, S);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, size, size);
 
-  const cx = S / 2, cy = S / 2;
-  const R = S * 0.38;
+  const cx = size / 2, cy = size / 2;
+  const R = size * 0.38;
 
-  // Esfera naranja
-  const grad = wctx.createRadialGradient(cx - R*0.3, cy - R*0.3, R*0.1, cx, cy, R);
+  const grad = ctx.createRadialGradient(cx - R*0.3, cy - R*0.3, R*0.1, cx, cy, R);
   grad.addColorStop(0, "#ffb84d");
   grad.addColorStop(0.6, "#e7a04a");
   grad.addColorStop(1, "#c47a28");
-  wctx.beginPath();
-  wctx.arc(cx, cy, R, 0, Math.PI * 2);
-  wctx.fillStyle = grad;
-  wctx.fill();
+  ctx.beginPath();
+  ctx.arc(cx, cy, R, 0, Math.PI * 2);
+  ctx.fillStyle = grad;
+  ctx.fill();
 
-  // Brillo suave
-  wctx.beginPath();
-  wctx.arc(cx - R*0.25, cy - R*0.3, R*0.35, 0, Math.PI * 2);
-  wctx.fillStyle = "rgba(255,255,255,.18)";
-  wctx.fill();
+  ctx.beginPath();
+  ctx.arc(cx - R*0.25, cy - R*0.3, R*0.35, 0, Math.PI * 2);
+  ctx.fillStyle = "rgba(255,255,255,.18)";
+  ctx.fill();
 
-  // Líquido negro en el centro
   energy += (speaking ? 1 : 0 - energy) * 0.08;
   const liquidR = R * 0.48;
-  const bubbles = 14;
+  const bubbles = size > 100 ? 14 : 8;
 
-  wctx.save();
-  wctx.beginPath();
-  wctx.arc(cx, cy, liquidR, 0, Math.PI * 2);
-  wctx.clip();
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(cx, cy, liquidR, 0, Math.PI * 2);
+  ctx.clip();
 
-  wctx.fillStyle = "#111";
-  wctx.fillRect(cx - liquidR, cy - liquidR, liquidR * 2, liquidR * 2);
+  ctx.fillStyle = "#111";
+  ctx.fillRect(cx - liquidR, cy - liquidR, liquidR * 2, liquidR * 2);
 
-  // Burbujas que suben cuando habla
   for (let i = 0; i < bubbles; i++) {
     const speed = 0.4 + (i % 5) * 0.12;
     const phase = (time * speed + i * 1.7) % (Math.PI * 2);
     const rise = speaking ? (Math.sin(phase) * 0.5 + 0.5) : 0.15;
     const by = cy + liquidR * 0.6 - rise * liquidR * 1.1 * (0.4 + energy);
     const bx = cx + Math.sin(i * 2.1 + time * 0.3) * liquidR * 0.55;
-    const br = 3 + (i % 4) * 1.8 + energy * 4;
+    const br = (size > 100 ? 3 : 1.8) + (i % 4) * (size > 100 ? 1.8 : 1) + energy * (size > 100 ? 4 : 2);
 
-    wctx.beginPath();
-    wctx.arc(bx, by, br, 0, Math.PI * 2);
-    wctx.fillStyle = `rgba(30,30,30,${0.6 + energy * 0.4})`;
-    wctx.fill();
+    ctx.beginPath();
+    ctx.arc(bx, by, br, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(30,30,30,${0.6 + energy * 0.4})`;
+    ctx.fill();
 
-    // Highlight de burbuja
-    wctx.beginPath();
-    wctx.arc(bx - br*0.3, by - br*0.3, br*0.35, 0, Math.PI * 2);
-    wctx.fillStyle = `rgba(80,80,80,${0.4 + energy * 0.5})`;
-    wctx.fill();
+    ctx.beginPath();
+    ctx.arc(bx - br*0.3, by - br*0.3, br*0.35, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(80,80,80,${0.4 + energy * 0.5})`;
+    ctx.fill();
   }
 
-  // Superficie del líquido que se mueve
-  wctx.beginPath();
-  const wave = energy * 8;
+  ctx.beginPath();
+  const wave = energy * (size > 100 ? 8 : 4);
   for (let x = -liquidR; x <= liquidR; x += 2) {
     const y = cy + Math.sin(x * 0.08 + time * 3) * wave * 0.6 + Math.sin(x * 0.15 + time * 1.5) * wave * 0.3;
-    if (x === -liquidR) wctx.moveTo(cx + x, y);
-    else wctx.lineTo(cx + x, y);
+    if (x === -liquidR) ctx.moveTo(cx + x, y);
+    else ctx.lineTo(cx + x, y);
   }
-  wctx.lineTo(cx + liquidR, cy + liquidR);
-  wctx.lineTo(cx - liquidR, cy + liquidR);
-  wctx.closePath();
-  wctx.fillStyle = "#0a0a0a";
-  wctx.fill();
+  ctx.lineTo(cx + liquidR, cy + liquidR);
+  ctx.lineTo(cx - liquidR, cy + liquidR);
+  ctx.closePath();
+  ctx.fillStyle = "#0a0a0a";
+  ctx.fill();
 
-  wctx.restore();
+  ctx.restore();
 
-  // Borde sutil de la esfera
-  wctx.beginPath();
-  wctx.arc(cx, cy, R, 0, Math.PI * 2);
-  wctx.strokeStyle = "rgba(180,100,30,.35)";
-  wctx.lineWidth = 1.5;
-  wctx.stroke();
-
-  time += 0.04;
-  requestAnimationFrame(drawSphere);
+  ctx.beginPath();
+  ctx.arc(cx, cy, R, 0, Math.PI * 2);
+  ctx.strokeStyle = "rgba(180,100,30,.35)";
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
 }
-drawSphere();
 
-// Demo: cuando envías algo, la esfera hierve un rato
+const bigWheel = document.getElementById("wheel");
+const miniWheel = document.getElementById("mini-wheel");
+
+function animate() {
+  const bigSize = bigWheel.clientWidth || 240;
+  const miniSize = miniWheel.clientWidth || 72;
+  drawSphereOn(bigWheel, bigSize);
+  drawSphereOn(miniWheel, miniSize);
+  time += 0.04;
+  requestAnimationFrame(animate);
+}
+animate();
+
 function pulseSpeak() {
   setSpeaking(true);
   setTimeout(() => setSpeaking(false), 2200);
