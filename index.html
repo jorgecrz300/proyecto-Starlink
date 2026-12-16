@@ -21,7 +21,6 @@ body {
   position: relative;
 }
 
-/* Filamento original */
 .filament {
   position: relative;
   height: 36px;
@@ -37,12 +36,10 @@ body {
   background: #e7a04a;
   box-shadow: 0 0 12px #e7a04a;
   transform: translate(-50%, -50%);
-  transition: left .1s;
 }
 .filament.idle i { animation: sweep 7s ease-in-out infinite; }
 @keyframes sweep { 0%,100% { left: 18%; } 50% { left: 82%; } }
 
-/* Top bar */
 .topbar {
   display: flex;
   align-items: center;
@@ -77,7 +74,6 @@ body {
   letter-spacing: -0.02em;
 }
 
-/* Menu */
 .menu {
   position: fixed;
   inset: 0;
@@ -143,15 +139,15 @@ body {
 .card h3 { margin: 0 0 6px; font-size: 18px; font-weight: 600; }
 .card p { margin: 0; color: #7a7268; font-size: 14px; }
 
-/* Rueda en inicio */
 .wheel-wrap {
   display: flex;
   justify-content: center;
-  margin: 8px 0 20px;
+  align-items: center;
+  min-height: 60vh;
 }
 #wheel {
-  width: 160px;
-  height: 160px;
+  width: 200px;
+  height: 200px;
 }
 
 .switch {
@@ -245,10 +241,6 @@ textarea { min-height: 100px; resize: vertical; }
       <div class="wheel-wrap">
         <canvas id="wheel"></canvas>
       </div>
-      <div class="card"><h3>Antolis</h3><p>Hace el trabajo en la computadora.</p></div>
-      <div class="card"><h3>Crelis</h3><p>Guarda lo que escribes y te contesta.</p></div>
-      <div class="card"><h3>Código</h3><p>Propone cambios. Se confirman desde el teléfono.</p></div>
-      <div class="card"><h3>Chat</h3><p>Hablas con Tiago. Se guarda.</p></div>
     </section>
 
     <section class="section" id="sec-recado">
@@ -301,7 +293,6 @@ textarea { min-height: 100px; resize: vertical; }
 </div>
 
 <script>
-// Filamento interactivo
 const filament = document.getElementById("filament");
 function moveFilament(e) {
   const rect = filament.getBoundingClientRect();
@@ -313,7 +304,6 @@ filament.addEventListener("pointermove", moveFilament);
 filament.addEventListener("pointerdown", moveFilament);
 filament.addEventListener("pointerleave", () => filament.classList.add("idle"));
 
-// Menú
 const menu = document.getElementById("menu");
 document.getElementById("burger").onclick = () => menu.classList.toggle("open");
 menu.onclick = (e) => { if (e.target === menu) menu.classList.remove("open"); };
@@ -330,13 +320,12 @@ document.querySelectorAll(".menu-item").forEach(btn => {
   };
 });
 
-// Rueda
 const wheel = document.getElementById("wheel");
 const wctx = wheel.getContext("2d");
 let giro = 0;
 function drawWheel() {
   const dpr = Math.min(devicePixelRatio || 1, 2);
-  const S = 160;
+  const S = 200;
   if (wheel.width !== S * dpr) {
     wheel.width = wheel.height = S * dpr;
   }
@@ -345,17 +334,17 @@ function drawWheel() {
   wctx.save();
   wctx.translate(S/2, S/2);
 
-  const R = 52;
+  const R = 68;
   wctx.strokeStyle = "#e7a04a";
-  wctx.lineWidth = 1.4;
-  wctx.shadowColor = "rgba(231,160,74,.5)";
-  wctx.shadowBlur = 10;
+  wctx.lineWidth = 1.5;
+  wctx.shadowColor = "rgba(231,160,74,.45)";
+  wctx.shadowBlur = 12;
 
-  for (let m = 0; m < 6; m++) {
-    const tilt = (m / 6) * Math.PI;
+  for (let m = 0; m < 7; m++) {
+    const tilt = (m / 7) * Math.PI;
     wctx.beginPath();
-    for (let i = 0; i <= 48; i++) {
-      const t = (i / 48) * Math.PI * 2;
+    for (let i = 0; i <= 56; i++) {
+      const t = (i / 56) * Math.PI * 2;
       const x3 = Math.cos(t);
       const y3 = Math.sin(t) * Math.cos(tilt);
       const z3 = Math.sin(t) * Math.sin(tilt);
@@ -368,12 +357,11 @@ function drawWheel() {
     wctx.stroke();
   }
   wctx.restore();
-  giro += 0.012;
+  giro += 0.01;
   requestAnimationFrame(drawWheel);
 }
 drawWheel();
 
-// Recado
 const recadoText = document.getElementById("recado-text");
 const recadoSend = document.getElementById("recado-send");
 recadoText.oninput = () => recadoSend.disabled = !recadoText.value.trim();
@@ -392,7 +380,6 @@ recadoSend.onclick = () => {
   setTimeout(() => document.getElementById("recado-note").textContent = "", 1800);
 };
 
-// Chat
 const chatText = document.getElementById("chat-text");
 const chatSend = document.getElementById("chat-send");
 chatText.oninput = () => chatSend.disabled = !chatText.value.trim();
