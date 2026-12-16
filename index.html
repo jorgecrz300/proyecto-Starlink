@@ -21,11 +21,32 @@ body {
   position: relative;
 }
 
+/* Filamento original */
+.filament {
+  position: relative;
+  height: 36px;
+  background: #0e0c0a;
+  overflow: hidden;
+}
+.filament i {
+  position: absolute;
+  top: 50%;
+  left: var(--bead, 50%);
+  width: 80px;
+  height: 2px;
+  background: #e7a04a;
+  box-shadow: 0 0 12px #e7a04a;
+  transform: translate(-50%, -50%);
+  transition: left .1s;
+}
+.filament.idle i { animation: sweep 7s ease-in-out infinite; }
+@keyframes sweep { 0%,100% { left: 18%; } 50% { left: 82%; } }
+
 /* Top bar */
 .topbar {
   display: flex;
   align-items: center;
-  padding: 16px 16px 8px;
+  padding: 12px 16px 8px;
   gap: 12px;
 }
 .burger {
@@ -48,7 +69,6 @@ body {
   height: 2px;
   background: #1a1814;
   border-radius: 2px;
-  transition: .2s;
 }
 .topbar h1 {
   margin: 0;
@@ -57,7 +77,7 @@ body {
   letter-spacing: -0.02em;
 }
 
-/* Menu overlay */
+/* Menu */
 .menu {
   position: fixed;
   inset: 0;
@@ -70,9 +90,7 @@ body {
 .menu.open { opacity: 1; pointer-events: auto; }
 .menu-panel {
   position: absolute;
-  top: 0;
-  left: 0;
-  bottom: 0;
+  top: 0; left: 0; bottom: 0;
   width: min(280px, 80vw);
   background: white;
   padding: 24px 16px;
@@ -111,7 +129,6 @@ body {
   margin-top: 2px;
 }
 
-/* Content */
 .content { padding: 8px 16px 40px; }
 .section { display: none; }
 .section.on { display: block; }
@@ -123,12 +140,19 @@ body {
   margin-bottom: 12px;
   box-shadow: 0 2px 8px rgba(0,0,0,.04);
 }
-.card h3 {
-  margin: 0 0 6px;
-  font-size: 18px;
-  font-weight: 600;
-}
+.card h3 { margin: 0 0 6px; font-size: 18px; font-weight: 600; }
 .card p { margin: 0; color: #7a7268; font-size: 14px; }
+
+/* Rueda en inicio */
+.wheel-wrap {
+  display: flex;
+  justify-content: center;
+  margin: 8px 0 20px;
+}
+#wheel {
+  width: 160px;
+  height: 160px;
+}
 
 .switch {
   display: flex;
@@ -171,12 +195,6 @@ textarea { min-height: 100px; resize: vertical; }
   cursor: pointer;
 }
 .btn:disabled { opacity: .4; }
-.btn.secondary {
-  background: transparent;
-  color: #1a1814;
-  border: 1px solid #e0dcd4;
-  margin-top: 8px;
-}
 .note {
   margin: 10px 0 0;
   text-align: center;
@@ -201,6 +219,8 @@ textarea { min-height: 100px; resize: vertical; }
 </style>
 </head>
 <body>
+<div class="filament idle" id="filament"><i></i></div>
+
 <div class="app">
   <div class="topbar">
     <button class="burger" id="burger" aria-label="Menú">
@@ -221,15 +241,16 @@ textarea { min-height: 100px; resize: vertical; }
   </div>
 
   <div class="content">
-    <!-- Inicio -->
     <section class="section on" id="sec-inicio">
+      <div class="wheel-wrap">
+        <canvas id="wheel"></canvas>
+      </div>
       <div class="card"><h3>Antolis</h3><p>Hace el trabajo en la computadora.</p></div>
       <div class="card"><h3>Crelis</h3><p>Guarda lo que escribes y te contesta.</p></div>
       <div class="card"><h3>Código</h3><p>Propone cambios. Se confirman desde el teléfono.</p></div>
       <div class="card"><h3>Chat</h3><p>Hablas con Tiago. Se guarda.</p></div>
     </section>
 
-    <!-- Recado -->
     <section class="section" id="sec-recado">
       <div class="card">
         <h3>Nuevo recado</h3>
@@ -243,20 +264,16 @@ textarea { min-height: 100px; resize: vertical; }
       </div>
     </section>
 
-    <!-- Código -->
     <section class="section" id="sec-codigo">
       <div class="card">
         <h3>Proponer cambio</h3>
         <div class="switch">
-          <button class="on" data-who="antolis">Antolis</button>
-          <button data-who="crelis">Crelis</button>
-          <button data-who="tiago">Tiago</button>
+          <button class="on">Antolis</button>
+          <button>Crelis</button>
+          <button>Tiago</button>
         </div>
-        <select id="archivo">
-          <option>server.mjs</option>
-          <option>index.html</option>
-        </select>
-        <textarea placeholder="Texto que ya está, tal cual"></textarea>
+        <select><option>server.mjs</option><option>index.html</option></select>
+        <textarea placeholder="Texto que ya está"></textarea>
         <textarea placeholder="Texto nuevo"></textarea>
         <textarea placeholder="O solo una idea"></textarea>
         <button class="btn">Proponer</button>
@@ -264,20 +281,16 @@ textarea { min-height: 100px; resize: vertical; }
       </div>
     </section>
 
-    <!-- Chat -->
     <section class="section" id="sec-chat">
       <div class="card">
         <h3>Chat con Tiago</h3>
-        <div class="hilo" id="hilo">
-          <div class="burbuja">Nada todavía.</div>
-        </div>
+        <div class="hilo" id="hilo"><div class="burbuja">Nada todavía.</div></div>
         <textarea id="chat-text" placeholder="Pide una idea o el código…"></textarea>
         <button class="btn" id="chat-send" disabled>Enviar</button>
         <p class="note" id="chat-note"></p>
       </div>
     </section>
 
-    <!-- Teléfono -->
     <section class="section" id="sec-telefono">
       <div class="card">
         <h3>Teléfono</h3>
@@ -288,10 +301,21 @@ textarea { min-height: 100px; resize: vertical; }
 </div>
 
 <script>
-const menu = document.getElementById("menu");
-const burger = document.getElementById("burger");
+// Filamento interactivo
+const filament = document.getElementById("filament");
+function moveFilament(e) {
+  const rect = filament.getBoundingClientRect();
+  const x = Math.min(Math.max(e.clientX - rect.left, 40), rect.width - 40);
+  filament.style.setProperty("--bead", x + "px");
+  filament.classList.remove("idle");
+}
+filament.addEventListener("pointermove", moveFilament);
+filament.addEventListener("pointerdown", moveFilament);
+filament.addEventListener("pointerleave", () => filament.classList.add("idle"));
 
-burger.onclick = () => menu.classList.toggle("open");
+// Menú
+const menu = document.getElementById("menu");
+document.getElementById("burger").onclick = () => menu.classList.toggle("open");
 menu.onclick = (e) => { if (e.target === menu) menu.classList.remove("open"); };
 
 document.querySelectorAll(".menu-item").forEach(btn => {
@@ -305,6 +329,49 @@ document.querySelectorAll(".menu-item").forEach(btn => {
     menu.classList.remove("open");
   };
 });
+
+// Rueda
+const wheel = document.getElementById("wheel");
+const wctx = wheel.getContext("2d");
+let giro = 0;
+function drawWheel() {
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  const S = 160;
+  if (wheel.width !== S * dpr) {
+    wheel.width = wheel.height = S * dpr;
+  }
+  wctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  wctx.clearRect(0, 0, S, S);
+  wctx.save();
+  wctx.translate(S/2, S/2);
+
+  const R = 52;
+  wctx.strokeStyle = "#e7a04a";
+  wctx.lineWidth = 1.4;
+  wctx.shadowColor = "rgba(231,160,74,.5)";
+  wctx.shadowBlur = 10;
+
+  for (let m = 0; m < 6; m++) {
+    const tilt = (m / 6) * Math.PI;
+    wctx.beginPath();
+    for (let i = 0; i <= 48; i++) {
+      const t = (i / 48) * Math.PI * 2;
+      const x3 = Math.cos(t);
+      const y3 = Math.sin(t) * Math.cos(tilt);
+      const z3 = Math.sin(t) * Math.sin(tilt);
+      const xr = x3 * Math.cos(giro) + z3 * Math.sin(giro);
+      const x = xr * R;
+      const y = y3 * R;
+      if (i === 0) wctx.moveTo(x, y);
+      else wctx.lineTo(x, y);
+    }
+    wctx.stroke();
+  }
+  wctx.restore();
+  giro += 0.012;
+  requestAnimationFrame(drawWheel);
+}
+drawWheel();
 
 // Recado
 const recadoText = document.getElementById("recado-text");
