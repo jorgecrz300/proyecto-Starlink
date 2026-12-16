@@ -7,22 +7,25 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap">
 <style>
 * { box-sizing: border-box; }
-body {
+html, body {
   margin: 0;
-  min-height: 100dvh;
+  height: 100%;
   background: #f4f1ec;
   color: #1a1814;
   font-family: "Outfit", system-ui, sans-serif;
 }
-.app {
-  max-width: 1200px;
-  margin: 0 auto;
-  min-height: 100dvh;
+body {
   display: flex;
-  flex-direction: column;
+  min-height: 100dvh;
 }
-@media (min-width: 900px) {
-  .app { flex-direction: row; }
+.app {
+  display: flex;
+  flex: 1;
+  min-height: 100dvh;
+  width: 100%;
+}
+@media (max-width: 899px) {
+  .app { flex-direction: column; }
 }
 
 .filament {
@@ -60,6 +63,7 @@ body {
     border-right: 1px solid #e8e2d8;
     padding: 36px 20px;
     flex-shrink: 0;
+    min-height: 100dvh;
   }
   .sidebar h2 {
     margin: 0 0 28px 12px;
@@ -76,6 +80,7 @@ body {
   display: flex;
   flex-direction: column;
   min-width: 0;
+  min-height: 100dvh;
 }
 
 .topbar {
