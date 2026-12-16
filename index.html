@@ -15,13 +15,13 @@ body {
   font-family: "Outfit", system-ui, sans-serif;
 }
 .app {
-  max-width: 1100px;
+  max-width: 1200px;
   margin: 0 auto;
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
 }
-@media (min-width: 860px) {
+@media (min-width: 900px) {
   .app { flex-direction: row; }
 }
 
@@ -32,7 +32,7 @@ body {
   overflow: hidden;
   flex-shrink: 0;
 }
-@media (min-width: 860px) {
+@media (min-width: 900px) {
   .filament { display: none; }
 }
 .filament i {
@@ -51,20 +51,20 @@ body {
 .sidebar {
   display: none;
 }
-@media (min-width: 860px) {
+@media (min-width: 900px) {
   .sidebar {
     display: flex;
     flex-direction: column;
-    width: 240px;
+    width: 260px;
     background: white;
     border-right: 1px solid #e8e2d8;
-    padding: 28px 16px;
+    padding: 36px 20px;
     flex-shrink: 0;
   }
   .sidebar h2 {
-    margin: 0 0 24px 8px;
+    margin: 0 0 28px 12px;
     font-size: 13px;
-    letter-spacing: .14em;
+    letter-spacing: .16em;
     text-transform: uppercase;
     color: #7a7268;
     font-weight: 600;
@@ -85,9 +85,8 @@ body {
   gap: 12px;
   flex-shrink: 0;
 }
-@media (min-width: 860px) {
-  .topbar { padding: 20px 32px 12px; }
-  .burger { display: none; }
+@media (min-width: 900px) {
+  .topbar { display: none; }
 }
 .burger {
   width: 44px;
@@ -116,9 +115,6 @@ body {
   font-weight: 600;
   letter-spacing: -0.02em;
 }
-@media (min-width: 860px) {
-  .topbar h1 { font-size: 26px; }
-}
 
 .menu {
   position: fixed;
@@ -130,7 +126,7 @@ body {
   transition: opacity .2s;
 }
 .menu.open { opacity: 1; pointer-events: auto; }
-@media (min-width: 860px) {
+@media (min-width: 900px) {
   .menu { display: none; }
 }
 .menu-panel {
@@ -182,8 +178,8 @@ body {
   flex-direction: column;
   min-height: 0;
 }
-@media (min-width: 860px) {
-  .content { padding: 12px 40px 32px; }
+@media (min-width: 900px) {
+  .content { padding: 40px 48px; }
 }
 .section { display: none; flex: 1; flex-direction: column; min-height: 0; }
 .section.on { display: flex; }
@@ -194,7 +190,7 @@ body {
   padding: 24px;
   margin-bottom: 16px;
   box-shadow: 0 2px 8px rgba(0,0,0,.04);
-  max-width: 640px;
+  max-width: 680px;
 }
 .card h3 { margin: 0 0 6px; font-size: 18px; font-weight: 600; }
 .card p { margin: 0; color: #7a7268; font-size: 14px; }
@@ -206,8 +202,8 @@ body {
   flex: 1;
 }
 #wheel { width: 220px; height: 220px; }
-@media (min-width: 860px) {
-  #wheel { width: 280px; height: 280px; }
+@media (min-width: 900px) {
+  #wheel { width: 300px; height: 300px; }
 }
 
 .switch {
@@ -268,7 +264,7 @@ textarea { min-height: 100px; resize: vertical; }
   border-radius: 20px;
   overflow: hidden;
   box-shadow: 0 2px 8px rgba(0,0,0,.04);
-  max-width: 760px;
+  max-width: 800px;
 }
 .chat-messages {
   flex: 1;
@@ -438,7 +434,8 @@ menu.onclick = (e) => { if (e.target === menu) menu.classList.remove("open"); };
 function setSection(id, title) {
   document.querySelectorAll(".section").forEach(s => s.classList.remove("on"));
   document.getElementById("sec-" + id).classList.add("on");
-  document.getElementById("page-title").textContent = title;
+  const titleEl = document.getElementById("page-title");
+  if (titleEl) titleEl.textContent = title;
   document.querySelectorAll(".menu-item, .side-item").forEach(b => b.classList.remove("on"));
   document.querySelectorAll(`[data-section="${id}"]`).forEach(b => b.classList.add("on"));
   menu.classList.remove("open");
@@ -458,8 +455,8 @@ let giro = 0;
 function drawWheel() {
   const dpr = Math.min(devicePixelRatio || 1, 2);
   const S = wheel.clientWidth || 220;
-  if (wheel.width !== S * dpr) {
-    wheel.width = wheel.height = S * dpr;
+  if (wheel.width !== Math.floor(S * dpr)) {
+    wheel.width = wheel.height = Math.floor(S * dpr);
   }
   wctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   wctx.clearRect(0, 0, S, S);
