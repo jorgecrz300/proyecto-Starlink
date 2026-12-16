@@ -4,15 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tiago</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 :root {
-  --bg: #090807;
-  --panel: #12100e;
-  --ink: #e8dcc8;
-  --mute: #8a7d6c;
-  --amber: #f0a54a;
-  --dim: #3a3026;
+  --bg: #0b0908;
+  --card: #161310;
+  --ink: #f0e6d6;
+  --mute: #9a8c7c;
+  --amber: #e9a24e;
+  --line: #2c241c;
 }
 * { box-sizing: border-box; }
 body {
@@ -20,226 +20,249 @@ body {
   min-height: 100dvh;
   background: var(--bg);
   color: var(--ink);
-  font-family: "IBM Plex Mono", ui-monospace, monospace;
-  font-size: 13px;
-  background-image: 
-    linear-gradient(rgba(240,165,74,.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(240,165,74,.04) 1px, transparent 1px);
-  background-size: 24px 24px;
-}
-button, textarea { font: inherit; color: inherit; background: none; border: none; }
-button { cursor: pointer; }
-
-.topbar {
-  height: 36px;
-  background: #000;
-  border-bottom: 1px solid var(--dim);
+  font-family: "IBM Plex Mono", monospace;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  padding: 0 16px;
-  gap: 20px;
-  font-size: 11px;
-  letter-spacing: .12em;
-  text-transform: uppercase;
+  padding: 32px 16px;
 }
-.topbar .dot { width: 8px; height: 8px; background: var(--amber); border-radius: 50%; box-shadow: 0 0 8px var(--amber); }
-.topbar span { color: var(--mute); }
-.topbar .live { color: var(--amber); }
+button, textarea { font: inherit; color: inherit; }
 
-.main {
-  display: grid;
-  grid-template-columns: 220px 1fr 280px;
-  min-height: calc(100dvh - 36px);
-}
-@media (max-width: 900px) {
-  .main { grid-template-columns: 1fr; }
-  .side, .right { display: none; }
-}
-
-.side, .right {
-  background: var(--panel);
-  border-right: 1px solid var(--dim);
-  padding: 20px 16px;
-}
-.right { border-right: none; border-left: 1px solid var(--dim); }
-
-.logo {
-  font-size: 28px;
-  font-weight: 600;
-  letter-spacing: .08em;
-  margin: 0 0 4px;
-}
-.logo span { color: var(--amber); }
-.sub { color: var(--mute); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; margin-bottom: 28px; }
-
-.nav-item {
-  display: block;
-  width: 100%;
-  text-align: left;
-  padding: 10px 8px;
-  border-left: 2px solid transparent;
-  color: var(--mute);
-  margin-bottom: 2px;
-}
-.nav-item.on {
-  color: var(--amber);
-  border-left-color: var(--amber);
-  background: rgba(240,165,74,.06);
-}
-
-.center { padding: 28px 32px; }
-
-.boca-line {
-  height: 28px;
-  margin: 0 0 24px;
-  display: flex;
-  align-items: center;
-  gap: 3px;
-}
-.boca-line i {
-  display: block;
-  width: 3px;
-  background: var(--amber);
-  box-shadow: 0 0 6px var(--amber);
-  transition: height .1s;
-}
-
-h1 { margin: 0 0 8px; font-size: 22px; font-weight: 500; letter-spacing: .04em; }
-.hint { color: var(--mute); margin: 0 0 24px; font-size: 12px; }
-
-.card {
-  background: #0c0a08;
-  border: 1px solid var(--dim);
-  padding: 16px;
+.header {
+  text-align: center;
   margin-bottom: 12px;
 }
-.card label { display: block; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); margin-bottom: 6px; }
+.kicker {
+  margin: 0;
+  color: var(--amber);
+  font-size: 11px;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+}
+.title {
+  margin: 6px 0 0;
+  font-family: "Big Shoulders Display", Impact, sans-serif;
+  font-size: 72px;
+  font-weight: 700;
+  letter-spacing: .02em;
+  line-height: .8;
+}
+
+.ring-wrap {
+  width: 180px;
+  height: 180px;
+  margin: 8px 0 28px;
+  position: relative;
+}
+#ring {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.console {
+  width: min(100%, 420px);
+  background: var(--card);
+  border: 1px solid var(--line);
+  padding: 20px;
+}
+.console h2 {
+  margin: 0 0 16px;
+  font-family: "Big Shoulders Display", Impact, sans-serif;
+  font-size: 26px;
+  letter-spacing: .06em;
+  font-weight: 700;
+}
+
+.targets {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.targets button {
+  min-height: 48px;
+  border: 1px solid var(--line);
+  background: #0e0c0a;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  font-size: 12px;
+}
+.targets button.on {
+  border-color: var(--amber);
+  color: var(--amber);
+  box-shadow: inset 0 0 0 1px var(--amber);
+}
+
 textarea {
   width: 100%;
-  min-height: 80px;
-  background: transparent;
-  border: 1px solid var(--dim);
-  padding: 10px;
+  min-height: 100px;
+  background: #0e0c0a;
+  border: 1px solid var(--line);
+  padding: 12px;
   resize: vertical;
+  margin-bottom: 12px;
 }
-.send {
-  margin-top: 10px;
-  padding: 8px 16px;
-  border: 1px solid var(--amber);
-  color: var(--amber);
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  font-size: 11px;
-}
-.send:hover { background: var(--amber); color: #000; }
 
-.status-list { font-size: 12px; }
-.status-list div { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--dim); }
-.status-list b { color: var(--amber); font-weight: 500; }
+.send {
+  width: 100%;
+  min-height: 48px;
+  background: var(--amber);
+  color: #0b0908;
+  border: none;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  font-weight: 500;
+  font-size: 13px;
+}
+.send:disabled { opacity: .35; }
+
+.note {
+  margin: 12px 0 0;
+  min-height: 1.2em;
+  color: var(--amber);
+  font-size: 12px;
+  text-align: center;
+}
+
+.plates {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  width: min(100%, 420px);
+  margin-top: 16px;
+}
+.plate {
+  background: var(--card);
+  border: 1px solid var(--line);
+  padding: 14px 12px;
+  text-align: center;
+}
+.plate b {
+  display: block;
+  font-family: "Big Shoulders Display", Impact, sans-serif;
+  font-size: 20px;
+  letter-spacing: .04em;
+  margin-bottom: 4px;
+}
+.plate span { color: var(--mute); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; }
 </style>
 </head>
 <body>
-<div class="topbar">
-  <div class="dot"></div>
-  <span>TIAGO</span>
-  <span class="live" id="status-text">SISTEMA LISTO</span>
-  <span style="margin-left:auto;">LOCAL</span>
+<header class="header">
+  <p class="kicker">tercer puesto</p>
+  <h1 class="title">Tiago</h1>
+</header>
+
+<div class="ring-wrap">
+  <canvas id="ring"></canvas>
 </div>
 
-<div class="main">
-  <aside class="side">
-    <div class="logo">TIA<span>GO</span></div>
-    <div class="sub">tercer puesto</div>
-    <button class="nav-item on" data-id="recado">Recado</button>
-    <button class="nav-item" data-id="codigo">Código</button>
-    <button class="nav-item" data-id="chat">Chat</button>
-    <button class="nav-item" data-id="estado">Estado</button>
-  </aside>
+<section class="console">
+  <h2>Recado</h2>
+  <div class="targets">
+    <button class="on" id="btn-a">Antolis</button>
+    <button id="btn-c">Crelis</button>
+  </div>
+  <textarea id="text" placeholder="escribe aquí…"></textarea>
+  <button class="send" id="send" disabled>Pasar</button>
+  <p class="note" id="note"></p>
+</section>
 
-  <section class="center">
-    <div class="boca-line" id="boca"></div>
-    <h1 id="title">Recado</h1>
-    <p class="hint" id="hint">Pasa un mensaje a Antolis o a Crelis.</p>
-
-    <div class="card">
-      <label>Destino</label>
-      <div style="display:flex;gap:8px;margin-bottom:12px;">
-        <button class="nav-item on" style="flex:1;border:1px solid var(--dim);" id="to-a">Antolis</button>
-        <button class="nav-item" style="flex:1;border:1px solid var(--dim);" id="to-c">Crelis</button>
-      </div>
-      <textarea id="msg" placeholder="escribe el recado…"></textarea>
-      <button class="send" id="send">Pasar</button>
-    </div>
-  </section>
-
-  <aside class="right">
-    <div class="sub" style="margin-bottom:16px;">Estado</div>
-    <div class="status-list">
-      <div>Antolis <b>en espera</b></div>
-      <div>Crelis <b>en espera</b></div>
-      <div>Ollama <b>listo</b></div>
-      <div>Propuesta <b>ninguna</b></div>
-    </div>
-  </aside>
+<div class="plates">
+  <div class="plate"><b>Antolis</b><span>en espera</span></div>
+  <div class="plate"><b>Crelis</b><span>en espera</span></div>
+  <div class="plate"><b>Código</b><span>sin propuesta</span></div>
+  <div class="plate"><b>Chat</b><span>listo</span></div>
 </div>
 
 <script>
-const bars = 42;
-const boca = document.getElementById("boca");
-for (let i = 0; i < bars; i++) {
-  const el = document.createElement("i");
-  el.style.height = "4px";
-  boca.appendChild(el);
-}
+const canvas = document.getElementById("ring");
+const ctx = canvas.getContext("2d");
+let angle = 0;
+let energy = 0.25;
 
-let phase = 0;
-let energy = 0.2;
-function animateBoca() {
-  const items = boca.children;
-  for (let i = 0; i < items.length; i++) {
-    const n = Math.sin(phase + i * 0.4) * 0.5 + 0.5;
-    const h = 4 + n * 20 * energy;
-    items[i].style.height = h + "px";
+function drawRing() {
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  const size = 180;
+  if (canvas.width !== size * dpr) {
+    canvas.width = canvas.height = size * dpr;
   }
-  phase += 0.12;
-  requestAnimationFrame(animateBoca);
-}
-animateBoca();
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, size, size);
 
-function speakPulse() {
+  const cx = size / 2, cy = size / 2;
+  const baseR = 58;
+
+  // Anillo exterior
+  ctx.beginPath();
+  ctx.arc(cx, cy, baseR + 18, 0, Math.PI * 2);
+  ctx.strokeStyle = "rgba(233,162,78,.25)";
+  ctx.lineWidth = 1;
+  ctx.stroke();
+
+  // Anillo que pulsa
+  const pulse = 8 + Math.sin(angle * 2) * 6 * energy;
+  ctx.beginPath();
+  ctx.arc(cx, cy, baseR + pulse, 0, Math.PI * 2);
+  ctx.strokeStyle = "#e9a24e";
+  ctx.lineWidth = 2.5;
+  ctx.shadowColor = "rgba(233,162,78,.6)";
+  ctx.shadowBlur = 12;
+  ctx.stroke();
+  ctx.shadowBlur = 0;
+
+  // Ticks giratorios
+  for (let i = 0; i < 24; i++) {
+    const a = angle + (i / 24) * Math.PI * 2;
+    const r1 = baseR + 22;
+    const r2 = r1 + (i % 3 === 0 ? 10 : 5);
+    ctx.beginPath();
+    ctx.moveTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1);
+    ctx.lineTo(cx + Math.cos(a) * r2, cy + Math.sin(a) * r2);
+    ctx.strokeStyle = i % 4 === 0 ? "#e9a24e" : "rgba(233,162,78,.4)";
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+  }
+
+  // Centro
+  ctx.beginPath();
+  ctx.arc(cx, cy, 6, 0, Math.PI * 2);
+  ctx.fillStyle = "#e9a24e";
+  ctx.fill();
+
+  angle += 0.012 + energy * 0.02;
+  requestAnimationFrame(drawRing);
+}
+drawRing();
+
+function pulse() {
   energy = 1;
-  document.getElementById("status-text").textContent = "HABLANDO";
-  setTimeout(() => {
-    energy = 0.2;
-    document.getElementById("status-text").textContent = "SISTEMA LISTO";
-  }, 1800);
+  setTimeout(() => energy = 0.25, 2000);
 }
 
-document.getElementById("send").onclick = () => {
-  const t = document.getElementById("msg").value.trim();
-  if (!t) return;
-  speakPulse();
-  document.getElementById("msg").value = "";
-};
-
-document.querySelectorAll(".side .nav-item").forEach(btn => {
-  btn.onclick = () => {
-    document.querySelectorAll(".side .nav-item").forEach(b => b.classList.remove("on"));
-    btn.classList.add("on");
-    document.getElementById("title").textContent = btn.textContent;
-  };
-});
+const text = document.getElementById("text");
+const send = document.getElementById("send");
+text.oninput = () => send.disabled = !text.value.trim();
 
 let dest = "antolis";
-document.getElementById("to-a").onclick = () => {
+document.getElementById("btn-a").onclick = () => {
   dest = "antolis";
-  document.getElementById("to-a").classList.add("on");
-  document.getElementById("to-c").classList.remove("on");
+  document.getElementById("btn-a").classList.add("on");
+  document.getElementById("btn-c").classList.remove("on");
 };
-document.getElementById("to-c").onclick = () => {
+document.getElementById("btn-c").onclick = () => {
   dest = "crelis";
-  document.getElementById("to-c").classList.add("on");
-  document.getElementById("to-a").classList.remove("on");
+  document.getElementById("btn-c").classList.add("on");
+  document.getElementById("btn-a").classList.remove("on");
+};
+
+send.onclick = () => {
+  if (!text.value.trim()) return;
+  document.getElementById("note").textContent = "Pasado a " + (dest === "antolis" ? "Antolis" : "Crelis");
+  pulse();
+  text.value = "";
+  send.disabled = true;
 };
 </script>
 </body>
