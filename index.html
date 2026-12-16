@@ -4,265 +4,204 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tiago</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap">
 <style>
-:root {
-  --bg: #0b0908;
-  --card: #161310;
-  --ink: #f0e6d6;
-  --mute: #9a8c7c;
-  --amber: #e9a24e;
-  --line: #2c241c;
-}
 * { box-sizing: border-box; }
 body {
   margin: 0;
   min-height: 100dvh;
-  background: var(--bg);
-  color: var(--ink);
-  font-family: "IBM Plex Mono", monospace;
+  background: #f4f1ec;
+  color: #1a1814;
+  font-family: "Outfit", system-ui, sans-serif;
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 32px 16px;
+  justify-content: center;
+  padding: 40px 16px;
 }
-button, textarea { font: inherit; color: inherit; }
-
+.app {
+  width: min(100%, 480px);
+}
 .header {
   text-align: center;
-  margin-bottom: 12px;
+  margin-bottom: 32px;
 }
-.kicker {
+.logo {
+  width: 64px;
+  height: 64px;
+  background: #1a1814;
+  color: #f4f1ec;
+  border-radius: 20px;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 28px;
+  margin: 0 auto 12px;
+}
+h1 {
   margin: 0;
-  color: var(--amber);
-  font-size: 11px;
-  letter-spacing: .28em;
-  text-transform: uppercase;
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
 }
-.title {
-  margin: 6px 0 0;
-  font-family: "Big Shoulders Display", Impact, sans-serif;
-  font-size: 72px;
-  font-weight: 700;
-  letter-spacing: .02em;
-  line-height: .8;
+.sub {
+  margin: 4px 0 0;
+  color: #7a7268;
+  font-size: 15px;
 }
 
-.ring-wrap {
-  width: 180px;
-  height: 180px;
-  margin: 8px 0 28px;
-  position: relative;
-}
-#ring {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-
-.console {
-  width: min(100%, 420px);
-  background: var(--card);
-  border: 1px solid var(--line);
-  padding: 20px;
-}
-.console h2 {
-  margin: 0 0 16px;
-  font-family: "Big Shoulders Display", Impact, sans-serif;
-  font-size: 26px;
-  letter-spacing: .06em;
-  font-weight: 700;
-}
-
-.targets {
+.grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  margin-bottom: 14px;
+  gap: 12px;
+  margin-bottom: 20px;
 }
-.targets button {
-  min-height: 48px;
-  border: 1px solid var(--line);
-  background: #0e0c0a;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  font-size: 12px;
+.card {
+  background: white;
+  border-radius: 20px;
+  padding: 20px 16px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.04);
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  transition: transform .15s;
 }
-.targets button.on {
-  border-color: var(--amber);
-  color: var(--amber);
-  box-shadow: inset 0 0 0 1px var(--amber);
+.card:hover { transform: translateY(-2px); }
+.card .icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  margin-bottom: 12px;
+}
+.card.a .icon { background: #e8f4ff; }
+.card.c .icon { background: #fff4e0; }
+.card.k .icon { background: #f0f0f0; }
+.card.ch .icon { background: #eef8f0; }
+.card strong {
+  display: block;
+  font-size: 17px;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+.card span {
+  color: #7a7268;
+  font-size: 13px;
 }
 
+.panel {
+  background: white;
+  border-radius: 24px;
+  padding: 24px;
+  box-shadow: 0 4px 20px rgba(0,0,0,.05);
+}
+.panel h2 {
+  margin: 0 0 16px;
+  font-size: 20px;
+  font-weight: 600;
+}
+.switch {
+  display: flex;
+  background: #f4f1ec;
+  border-radius: 14px;
+  padding: 4px;
+  margin-bottom: 16px;
+}
+.switch button {
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: 10px;
+  border-radius: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.switch button.on {
+  background: white;
+  box-shadow: 0 1px 4px rgba(0,0,0,.08);
+}
 textarea {
   width: 100%;
-  min-height: 100px;
-  background: #0e0c0a;
-  border: 1px solid var(--line);
-  padding: 12px;
+  min-height: 110px;
+  border: none;
+  background: #f8f6f3;
+  border-radius: 16px;
+  padding: 14px;
+  font: inherit;
   resize: vertical;
   margin-bottom: 12px;
 }
-
 .send {
   width: 100%;
-  min-height: 48px;
-  background: var(--amber);
-  color: #0b0908;
+  background: #1a1814;
+  color: white;
   border: none;
-  letter-spacing: .16em;
-  text-transform: uppercase;
-  font-weight: 500;
-  font-size: 13px;
+  border-radius: 14px;
+  padding: 14px;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
 }
-.send:disabled { opacity: .35; }
-
+.send:disabled { opacity: .4; }
 .note {
   margin: 12px 0 0;
+  text-align: center;
+  color: #5a8a5a;
+  font-size: 14px;
   min-height: 1.2em;
-  color: var(--amber);
-  font-size: 12px;
-  text-align: center;
 }
-
-.plates {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  width: min(100%, 420px);
-  margin-top: 16px;
-}
-.plate {
-  background: var(--card);
-  border: 1px solid var(--line);
-  padding: 14px 12px;
-  text-align: center;
-}
-.plate b {
-  display: block;
-  font-family: "Big Shoulders Display", Impact, sans-serif;
-  font-size: 20px;
-  letter-spacing: .04em;
-  margin-bottom: 4px;
-}
-.plate span { color: var(--mute); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; }
 </style>
 </head>
 <body>
-<header class="header">
-  <p class="kicker">tercer puesto</p>
-  <h1 class="title">Tiago</h1>
-</header>
+<div class="app">
+  <header class="header">
+    <div class="logo">T</div>
+    <h1>Tiago</h1>
+    <p class="sub">Pasa recados y habla con el código</p>
+  </header>
 
-<div class="ring-wrap">
-  <canvas id="ring"></canvas>
-</div>
-
-<section class="console">
-  <h2>Recado</h2>
-  <div class="targets">
-    <button class="on" id="btn-a">Antolis</button>
-    <button id="btn-c">Crelis</button>
+  <div class="grid">
+    <button class="card a"><div class="icon">◆</div><strong>Antolis</strong><span>en espera</span></button>
+    <button class="card c"><div class="icon">●</div><strong>Crelis</strong><span>en espera</span></button>
+    <button class="card k"><div class="icon">✎</div><strong>Código</strong><span>sin cambios</span></button>
+    <button class="card ch"><div class="icon">💬</div><strong>Chat</strong><span>listo</span></button>
   </div>
-  <textarea id="text" placeholder="escribe aquí…"></textarea>
-  <button class="send" id="send" disabled>Pasar</button>
-  <p class="note" id="note"></p>
-</section>
 
-<div class="plates">
-  <div class="plate"><b>Antolis</b><span>en espera</span></div>
-  <div class="plate"><b>Crelis</b><span>en espera</span></div>
-  <div class="plate"><b>Código</b><span>sin propuesta</span></div>
-  <div class="plate"><b>Chat</b><span>listo</span></div>
+  <section class="panel">
+    <h2>Nuevo recado</h2>
+    <div class="switch">
+      <button class="on" id="to-a">Antolis</button>
+      <button id="to-c">Crelis</button>
+    </div>
+    <textarea id="text" placeholder="Escribe el mensaje…"></textarea>
+    <button class="send" id="send" disabled>Enviar</button>
+    <p class="note" id="note"></p>
+  </section>
 </div>
 
 <script>
-const canvas = document.getElementById("ring");
-const ctx = canvas.getContext("2d");
-let angle = 0;
-let energy = 0.25;
-
-function drawRing() {
-  const dpr = Math.min(devicePixelRatio || 1, 2);
-  const size = 180;
-  if (canvas.width !== size * dpr) {
-    canvas.width = canvas.height = size * dpr;
-  }
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  ctx.clearRect(0, 0, size, size);
-
-  const cx = size / 2, cy = size / 2;
-  const baseR = 58;
-
-  // Anillo exterior
-  ctx.beginPath();
-  ctx.arc(cx, cy, baseR + 18, 0, Math.PI * 2);
-  ctx.strokeStyle = "rgba(233,162,78,.25)";
-  ctx.lineWidth = 1;
-  ctx.stroke();
-
-  // Anillo que pulsa
-  const pulse = 8 + Math.sin(angle * 2) * 6 * energy;
-  ctx.beginPath();
-  ctx.arc(cx, cy, baseR + pulse, 0, Math.PI * 2);
-  ctx.strokeStyle = "#e9a24e";
-  ctx.lineWidth = 2.5;
-  ctx.shadowColor = "rgba(233,162,78,.6)";
-  ctx.shadowBlur = 12;
-  ctx.stroke();
-  ctx.shadowBlur = 0;
-
-  // Ticks giratorios
-  for (let i = 0; i < 24; i++) {
-    const a = angle + (i / 24) * Math.PI * 2;
-    const r1 = baseR + 22;
-    const r2 = r1 + (i % 3 === 0 ? 10 : 5);
-    ctx.beginPath();
-    ctx.moveTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1);
-    ctx.lineTo(cx + Math.cos(a) * r2, cy + Math.sin(a) * r2);
-    ctx.strokeStyle = i % 4 === 0 ? "#e9a24e" : "rgba(233,162,78,.4)";
-    ctx.lineWidth = 1.2;
-    ctx.stroke();
-  }
-
-  // Centro
-  ctx.beginPath();
-  ctx.arc(cx, cy, 6, 0, Math.PI * 2);
-  ctx.fillStyle = "#e9a24e";
-  ctx.fill();
-
-  angle += 0.012 + energy * 0.02;
-  requestAnimationFrame(drawRing);
-}
-drawRing();
-
-function pulse() {
-  energy = 1;
-  setTimeout(() => energy = 0.25, 2000);
-}
-
 const text = document.getElementById("text");
 const send = document.getElementById("send");
 text.oninput = () => send.disabled = !text.value.trim();
 
-let dest = "antolis";
-document.getElementById("btn-a").onclick = () => {
-  dest = "antolis";
-  document.getElementById("btn-a").classList.add("on");
-  document.getElementById("btn-c").classList.remove("on");
+let dest = "Antolis";
+document.getElementById("to-a").onclick = () => {
+  dest = "Antolis";
+  document.getElementById("to-a").classList.add("on");
+  document.getElementById("to-c").classList.remove("on");
 };
-document.getElementById("btn-c").onclick = () => {
-  dest = "crelis";
-  document.getElementById("btn-c").classList.add("on");
-  document.getElementById("btn-a").classList.remove("on");
+document.getElementById("to-c").onclick = () => {
+  dest = "Crelis";
+  document.getElementById("to-c").classList.add("on");
+  document.getElementById("to-a").classList.remove("on");
 };
 
 send.onclick = () => {
   if (!text.value.trim()) return;
-  document.getElementById("note").textContent = "Pasado a " + (dest === "antolis" ? "Antolis" : "Crelis");
-  pulse();
+  document.getElementById("note").textContent = "Enviado a " + dest;
   text.value = "";
   send.disabled = true;
+  setTimeout(() => document.getElementById("note").textContent = "", 2000);
 };
 </script>
 </body>
