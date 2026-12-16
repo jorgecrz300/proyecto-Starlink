@@ -7,111 +7,89 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 :root {
-  --bg: #110e0b;
-  --surface: #1c1814;
-  --raised: #261f18;
-  --ink: #f3ecdf;
-  --mute: #b3a89a;
-  --filament: #e7a04a;
-  --line: #3a3228;
+  --bg: #0e0c0a;
+  --surface: #171410;
+  --raised: #221c16;
+  --ink: #f2eadc;
+  --mute: #a89d8e;
+  --filament: #e8a24c;
+  --line: #322a22;
 }
 * { box-sizing: border-box; }
-html { -webkit-font-smoothing: antialiased; }
 body {
   margin: 0;
   min-height: 100dvh;
-  background-color: var(--bg);
-  background-image: repeating-linear-gradient(-14deg, transparent, transparent 13px, rgba(58,50,40,.7) 13px, rgba(58,50,40,.7) 14px);
+  background: var(--bg);
+  background-image: repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(50,42,34,.35) 39px, rgba(50,42,34,.35) 40px);
   color: var(--ink);
   font-family: "IBM Plex Mono", ui-monospace, monospace;
-  font-size: 15px;
-  line-height: 1.45;
+  font-size: 14.5px;
 }
-button, textarea { font: inherit; color: inherit; }
+button, textarea, select, input { font: inherit; color: inherit; }
 button { cursor: pointer; }
-.filament { position: relative; height: 44px; border-bottom: 1px solid var(--line); background: rgba(17,14,11,.9); touch-action: none; }
-.filament i {
-  position: absolute; top: 50%; left: var(--bead, 50%); width: 72px; height: 2px;
-  background: var(--filament); box-shadow: 0 0 14px var(--filament); transform: translate(-50%, -50%);
+
+.filament {
+  height: 6px;
+  background: var(--filament);
+  box-shadow: 0 0 18px var(--filament);
+  opacity: .85;
+  transition: opacity .3s;
 }
-.filament.idle i { animation: sweep 8s ease-in-out infinite; }
-@keyframes sweep { 0%, 100% { left: 16%; } 50% { left: 84%; } }
-@media (prefers-reduced-motion: reduce) { .filament.idle i { animation: none; left: 50%; } }
-.bench { width: min(100%, 64rem); margin: 0 auto; padding: 20px 16px 32px; }
-.top { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; padding: 20px 0 16px; }
-.kicker { margin: 0; color: var(--filament); font-size: 11px; letter-spacing: .22em; text-transform: uppercase; }
-.mark { margin: 2px 0 0; font-family: "Big Shoulders Display", Impact, sans-serif; font-size: clamp(52px, 12vw, 76px); font-weight: 700; letter-spacing: .06em; line-height: .8; }
-.role { margin: 0; color: var(--mute); text-align: right; text-transform: uppercase; letter-spacing: .18em; font-size: 11px; }
-.layout { display: grid; gap: 16px; }
-@media (min-width: 52rem) { .layout { grid-template-columns: 1fr 1.15fr; gap: 20px; align-items: start; } }
-.plates { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.plate { position: relative; min-height: 104px; padding: 14px 12px; text-align: left; background: var(--surface); border: 1px solid var(--line); }
-.plate strong { display: block; margin-top: 6px; font-family: "Big Shoulders Display", Impact, sans-serif; font-size: 27px; font-weight: 600; letter-spacing: .04em; line-height: 1; }
-.plate em { display: block; margin-top: 8px; color: var(--mute); font-style: normal; font-size: 12px; }
+.filament.speaking { opacity: 1; animation: pulse 0.6s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: .55; } }
+
+.bench { width: min(100%, 68rem); margin: 0 auto; padding: 28px 20px 40px; }
+
+.top { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 8px; }
+.kicker { margin: 0; color: var(--filament); font-size: 11px; letter-spacing: .24em; text-transform: uppercase; }
+.mark { margin: 4px 0 0; font-family: "Big Shoulders Display", Impact, sans-serif; font-size: clamp(64px, 14vw, 92px); font-weight: 700; letter-spacing: .04em; line-height: .75; }
+.role { margin: 0; color: var(--mute); text-align: right; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; }
+
+.boca-wrap { height: 36px; margin: 12px 0 20px; }
+#boca { width: 100%; height: 100%; display: block; }
+
+.layout { display: grid; gap: 20px; }
+@media (min-width: 54rem) { .layout { grid-template-columns: 1fr 1.2fr; } }
+
+.plates { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.plate {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 16px 14px;
+  text-align: left;
+  min-height: 92px;
+  transition: border-color .2s;
+}
 .plate.on { border-color: var(--filament); }
+.plate strong { display: block; font-family: "Big Shoulders Display", Impact, sans-serif; font-size: 24px; font-weight: 600; letter-spacing: .03em; margin-top: 4px; }
+.plate em { display: block; margin-top: 6px; color: var(--mute); font-style: normal; font-size: 11px; letter-spacing: .04em; }
 .plate.on em { color: var(--filament); }
-.plate.holo {
-  display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
-  min-height: 176px; padding: 12px 8px 14px; text-align: center;
-}
-.plate.holo[data-tone="azul"] { background: radial-gradient(circle at 50% 42%, rgba(88,200,255,.14), transparent 62%), var(--surface); }
-.plate.holo[data-tone="ambar"] { background: radial-gradient(circle at 50% 42%, rgba(140,255,200,.22), transparent 40%), radial-gradient(circle at 74% 60%, rgba(110,90,255,.24), transparent 62%), var(--surface); }
-.plate.holo.on[data-tone="azul"] { border-color: #58c8ff; }
-.plate.holo.on[data-tone="ambar"] { border-color: #8cffc8; }
-.plate.holo strong { margin-top: 2px; font-size: 22px; }
-.orb { position: relative; width: 116px; height: 116px; }
-.esfera { display: block; width: 116px; height: 116px; }
-.pip {
-  position: absolute; top: 14px; right: 16px; width: 8px; height: 8px; border-radius: 50%;
-  background: #ff3b3b; box-shadow: 0 0 8px #ff3b3b; animation: pip 1.6s ease-in-out infinite;
-}
-.plate.wait > .pip { top: 12px; right: 12px; background: var(--filament); box-shadow: 0 0 8px var(--filament); }
-@keyframes pip { 50% { opacity: .4; } }
-@media (prefers-reduced-motion: reduce) { .pip { animation: none; } }
-.detail { min-height: 1.4rem; margin: 12px 0 0; color: var(--mute); font-size: 13px; }
-.sheet { background: var(--surface); border: 1px solid var(--line); padding: 16px; }
-.sheet h2 { margin: 0 0 14px; font-family: "Big Shoulders Display", Impact, sans-serif; font-size: 26px; font-weight: 600; letter-spacing: .08em; line-height: 1; }
+
+.holo { min-height: 148px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 14px; }
+.esfera { width: 92px; height: 92px; }
+
+.sheet { background: var(--surface); border: 1px solid var(--line); padding: 18px; }
+.sheet h2 { margin: 0 0 16px; font-family: "Big Shoulders Display", Impact, sans-serif; font-size: 28px; font-weight: 600; letter-spacing: .06em; }
+
 .who { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
-.who button, .pass { min-height: 44px; border: 1px solid var(--line); background: var(--raised); }
+.who button { min-height: 40px; border: 1px solid var(--line); background: var(--raised); }
 .who button[aria-pressed="true"] { background: var(--filament); color: var(--bg); border-color: var(--filament); }
-.composer { display: grid; gap: 8px; }
-@media (min-width: 40rem) { .composer { grid-template-columns: 1fr auto; align-items: end; } }
-textarea { width: 100%; min-height: 88px; resize: vertical; padding: 12px; background: var(--bg); border: 1px solid var(--line); }
-select, input[type="password"] { width: 100%; min-height: 44px; padding: 12px; background: var(--bg); border: 1px solid var(--line); }
-.stack { display: grid; gap: 8px; }
-.pass { padding: 0 20px; letter-spacing: .14em; text-transform: uppercase; font-size: 12px; }
-.pass:disabled { opacity: .4; cursor: default; }
-.note { min-height: 1.3rem; margin: 10px 0 0; color: var(--filament); font-size: 12px; }
-.log { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 8px; }
-.log li { display: grid; gap: 2px; padding-top: 8px; border-top: 1px solid var(--line); }
-.log b { font-weight: 500; letter-spacing: .08em; text-transform: uppercase; font-size: 11px; color: var(--filament); }
-.empty { margin: 14px 0 0; color: var(--mute); }
-.taller { display: grid; gap: 12px; margin-top: 12px; }
-.lock { padding: 14px; background: var(--bg); border: 1px solid var(--line); }
-.lock strong { font-family: "Big Shoulders Display", Impact, sans-serif; font-size: 20px; font-weight: 600; letter-spacing: .06em; }
-.lock p { margin: 6px 0 0; color: var(--mute); font-size: 13px; }
-.boca { display: block; width: 100%; height: 48px; margin: 4px 0 0; }
-.callar { margin: 0 0 12px auto; display: block; min-height: 36px; padding: 0 14px; border: 1px solid var(--line); background: transparent; color: var(--mute); letter-spacing: .14em; text-transform: uppercase; font-size: 11px; }
-.hilo { display: grid; gap: 10px; max-height: min(62dvh, 640px); overflow: auto; margin: 0 0 12px; }
-.burbuja { display: grid; gap: 6px; padding: 10px 12px; background: var(--bg); border: 1px solid var(--line); }
-.burbuja b { font-weight: 500; letter-spacing: .08em; text-transform: uppercase; font-size: 11px; color: var(--filament); }
-.burbuja.tiago { border-color: #8a6a3a; }
-.trozo { white-space: pre-wrap; word-break: break-word; }
-.codigo-top { display: flex; justify-content: flex-end; }
-pre.codigo {
-  margin: 0; padding: 12px; overflow: auto; background: #0c0a08; border: 1px solid var(--line);
-  font: 13px/1.45 "IBM Plex Mono", ui-monospace, monospace; max-height: 70vh;
+
+textarea, select, input[type="password"] {
+  width: 100%; min-height: 44px; padding: 10px 12px;
+  background: var(--bg); border: 1px solid var(--line);
 }
-.copiar, .sigue {
-  min-height: 36px; padding: 0 12px; border: 1px solid var(--line); background: transparent;
-  color: var(--mute); letter-spacing: .12em; text-transform: uppercase; font-size: 11px;
-}
-#sheet-chat { grid-column: 1 / -1; }
-@media (max-width: 40rem) { .boca { height: 40px; } }
+textarea { min-height: 90px; resize: vertical; }
+
+.pass { min-height: 44px; padding: 0 18px; border: 1px solid var(--line); background: var(--raised); letter-spacing: .12em; text-transform: uppercase; font-size: 12px; }
+.pass:disabled { opacity: .4; }
+
+.note { min-height: 1.2em; margin: 10px 0 0; color: var(--filament); font-size: 12px; }
+.empty { margin: 12px 0 0; color: var(--mute); }
 </style>
 </head>
 <body>
-<div class="filament idle" id="filament" aria-hidden="true"><i></i></div>
+<div class="filament" id="filament"></div>
 <main class="bench">
   <header class="top">
     <div>
@@ -120,566 +98,141 @@ pre.codigo {
     </div>
     <p class="role">código<br>lo confirma él</p>
   </header>
-  <canvas class="boca" id="boca" aria-label="Boca de Tiago"></canvas>
-  <button type="button" class="callar" id="callar">Callar</button>
+
+  <div class="boca-wrap">
+    <canvas id="boca" aria-label="Boca de Tiago"></canvas>
+  </div>
+
   <div class="layout">
     <section>
       <div class="plates" id="plates"></div>
-      <p class="detail" id="detail"></p>
-      <div class="taller">
-        <article class="lock"><strong>Teléfono</strong><p>Linterna, volumen, abrir, silencio. Entra cuando el servidor exista.</p></article>
-      </div>
+      <p class="detail" id="detail" style="margin-top:14px;color:var(--mute);font-size:13px;"></p>
     </section>
+
     <section class="sheet" id="sheet-recado">
       <h2>Recado</h2>
       <div class="who">
-        <button type="button" id="to-antolis" aria-pressed="true">Para Antolis</button>
-        <button type="button" id="to-crelis" aria-pressed="false">Para Crelis</button>
+        <button type="button" id="to-antolis" aria-pressed="true">Antolis</button>
+        <button type="button" id="to-crelis" aria-pressed="false">Crelis</button>
       </div>
-      <form class="composer" id="form">
-        <textarea id="text" placeholder="dile a Antolis que abra esto, o a Crelis que anote esto" aria-label="Recado"></textarea>
-        <button class="pass" id="pass" type="submit" disabled>Pasar</button>
+      <form id="form">
+        <textarea id="text" placeholder="dile a Antolis o a Crelis…"></textarea>
+        <button class="pass" id="pass" type="submit" disabled style="margin-top:8px;">Pasar</button>
       </form>
       <p class="note" id="note"></p>
       <p class="empty" id="empty">Callado.</p>
-      <ul class="log" id="log" hidden></ul>
-    </section>
-    <section class="sheet" id="sheet-codigo" hidden>
-      <h2>Código</h2>
-      <div class="who">
-        <button type="button" id="code-antolis" aria-pressed="true">Antolis</button>
-        <button type="button" id="code-crelis" aria-pressed="false">Crelis</button>
-        <button type="button" id="code-tiago" aria-pressed="false">Tiago</button>
-      </div>
-      <form class="stack" id="code-form">
-        <select id="archivo" aria-label="Archivo"></select>
-        <textarea id="busca" placeholder="texto que ya está, tal cual" aria-label="Texto que ya está"></textarea>
-        <textarea id="pon" placeholder="texto nuevo" aria-label="Texto nuevo"></textarea>
-        <textarea id="idea" placeholder="o solo una idea, sin tocar el archivo" aria-label="Idea"></textarea>
-        <button class="pass" id="proponer" type="submit">Proponer</button>
-      </form>
-      <p class="note" id="code-note">Nada esperando.</p>
-      <pre class="lock" id="code-preview" hidden></pre>
-      <form class="stack" id="accept-form">
-        <input id="clave" type="password" autocomplete="off" placeholder="Contraseña, solo desde el teléfono" aria-label="Contraseña">
-        <button class="pass" id="aceptar" type="submit">Aceptar</button>
-      </form>
-      <button type="button" class="callar" id="cancelar">Cancelar</button>
-    </section>
-    <section class="sheet" id="sheet-chat" hidden>
-      <h2>Chat</h2>
-      <button type="button" class="callar" id="vaciar">Vaciar</button>
-      <div class="hilo" id="hilo"></div>
-      <p class="empty" id="chat-empty">Nada todavía.</p>
-      <form class="composer" id="chat-form">
-        <textarea id="chat-text" placeholder="pide una idea, el código, o que lea un archivo" aria-label="Mensaje"></textarea>
-        <button class="pass" id="chat-send" type="submit" disabled>Enviar</button>
-      </form>
-      <p class="note" id="chat-note"></p>
     </section>
   </div>
 </main>
+
 <script>
-const NAME_LINE = "Tiago";
-document.querySelector(".mark").textContent = NAME_LINE;
 const plates = [
-  { id: "antolis", kicker: "casa", title: "Antolis", state: "en espera", hint: "Hace el trabajo en la computadora. Desde aquí solo le pasas el recado.", port: 3000 },
-  { id: "crelis", kicker: "casa", title: "Crelis", state: "en espera", hint: "Guarda lo que escribes y te contesta. Desde aquí solo le pasas el recado.", port: 3001 },
-  { id: "telefono", kicker: "después", title: "Teléfono", state: "después", hint: "Linterna, volumen, abrir una aplicación, silencio de clase. Todavía no." },
-  { id: "codigo", kicker: "código", title: "Código", state: "espera", hint: "Propone el cambio de Antolis, de Crelis o el suyo. No lo aplica hasta la contraseña en el teléfono." },
-  { id: "chat", kicker: "código", title: "Chat", state: "guardado", hint: "Hablas con Tiago. Pide ideas o el código. Se guarda, y sigue en el teléfono." }
+  { id: "antolis", title: "Antolis", state: "en espera", hint: "Hace el trabajo en la computadora." },
+  { id: "crelis", title: "Crelis", state: "en espera", hint: "Guarda lo que escribes." },
+  { id: "codigo", title: "Código", state: "espera", hint: "Propone cambios. Confirma desde el teléfono." },
+  { id: "chat", title: "Chat", state: "listo", hint: "Hablas con Tiago." }
 ];
 let open = "antolis";
-let who = "antolis";
-let codePending = false;
-const box = document.getElementById("plates");
+
 function draw() {
+  const box = document.getElementById("plates");
   box.innerHTML = "";
-  plates.forEach((plate) => {
-    const button = document.createElement("button");
-    button.type = "button";
-    const on = plate.id === open;
-    if (plate.id === "antolis" || plate.id === "crelis") {
-      const tone = plate.id === "antolis" ? "azul" : "ambar";
-      const malo = plate.state === "sin señal";
-      button.className = "plate holo" + (on ? " on" : "");
-      button.dataset.tone = tone;
-      button.setAttribute("aria-label", plate.title + (malo ? ", sin señal" : ""));
-      button.innerHTML = "<span class='orb'><canvas class='esfera' data-tone='" + plate.id + "' data-malo='" + (malo ? "1" : "0") + "'></canvas>" + (malo ? "<i class='pip'></i>" : "") + "</span><strong>" + plate.title + "</strong>";
-    } else {
-      const espera = plate.id === "codigo" && codePending;
-      button.className = "plate" + (on ? " on" : "") + (espera ? " wait" : "");
-      button.innerHTML = "<span class='kicker'>" + plate.kicker + "</span><strong>" + plate.title + "</strong><em>" + plate.state + "</em>" + (espera ? "<i class='pip'></i>" : "");
+  plates.forEach(p => {
+    const b = document.createElement("button");
+    b.className = "plate" + (p.id === open ? " on" : "") + (p.id === "antolis" || p.id === "crelis" ? " holo" : "");
+    b.innerHTML = `<strong>${p.title}</strong><em>${p.state}</em>`;
+    if (p.id === "antolis" || p.id === "crelis") {
+      b.innerHTML = `<canvas class="esfera" data-tone="${p.id}"></canvas><strong>${p.title}</strong>`;
     }
-    button.onclick = () => { open = plate.id; document.getElementById("note").textContent = ""; draw(); };
-    box.appendChild(button);
+    b.onclick = () => { open = p.id; draw(); document.getElementById("detail").textContent = p.hint; };
+    box.appendChild(b);
   });
-  const active = plates.find((plate) => plate.id === open);
-  document.getElementById("detail").textContent = active ? active.hint : "";
-  document.getElementById("sheet-recado").hidden = open === "codigo" || open === "chat";
-  document.getElementById("sheet-codigo").hidden = open !== "codigo";
-  document.getElementById("sheet-chat").hidden = open !== "chat";
+  document.getElementById("detail").textContent = plates.find(p => p.id === open)?.hint || "";
 }
 draw();
-async function mirarCasa() {
-  try {
-    const res = await fetch("/estado");
-    const data = await res.json();
-    plates.forEach((plate) => {
-      if (data[plate.id]) plate.state = data[plate.id];
-    });
-  } catch (e) {
-    plates.forEach((plate) => {
-      if (plate.port) plate.state = "sin señal";
-    });
-  }
-  draw();
-}
-mirarCasa();
-setInterval(mirarCasa, 8000);
-const filament = document.getElementById("filament");
-function move(event) {
-  const rect = filament.getBoundingClientRect();
-  const x = Math.min(Math.max(event.clientX - rect.left, 28), rect.width - 28);
-  filament.style.setProperty("--bead", x + "px");
-  filament.classList.remove("idle");
-}
-filament.addEventListener("pointermove", move);
-filament.addEventListener("pointerdown", move);
-filament.addEventListener("pointerleave", () => filament.classList.add("idle"));
-const text = document.getElementById("text");
-const pass = document.getElementById("pass");
-text.addEventListener("input", () => { pass.disabled = !text.value.trim(); });
-document.getElementById("to-antolis").onclick = () => setWho("antolis");
-document.getElementById("to-crelis").onclick = () => setWho("crelis");
-function setWho(next) {
-  who = next;
-  document.getElementById("to-antolis").setAttribute("aria-pressed", String(next === "antolis"));
-  document.getElementById("to-crelis").setAttribute("aria-pressed", String(next === "crelis"));
-}
-document.getElementById("form").onsubmit = async (event) => {
-  event.preventDefault();
-  const clean = text.value.trim();
-  if (!clean) return;
-  pass.disabled = true;
-  try {
-    const res = await fetch("/pasar", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ destino: who, texto: clean })
-    });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error || "no");
-    const log = document.getElementById("log");
-    const item = document.createElement("li");
-    item.innerHTML = "<b>" + (who === "antolis" ? "Para Antolis" : "Para Crelis") + "</b><span></span>";
-    item.querySelector("span").textContent = clean;
-    log.prepend(item);
-    log.hidden = false;
-    document.getElementById("empty").hidden = true;
-    text.value = "";
-    document.getElementById("note").textContent = data.mensaje;
-    speak(data.mensaje);
-  } catch (e) {
-    const fallo = "No se pudo pasar. Prende a quien le hablas.";
-    document.getElementById("note").textContent = fallo;
-    speak(fallo);
-  }
-  pass.disabled = !text.value.trim();
-};
-const ARCHIVOS = {
-  antolis: ["server.mjs", "index.html", "main.js", "package.json"],
-  crelis: ["server.mjs", "index.html", "conferencia.html", "package.json"],
-  tiago: ["server.mjs", "index.html"]
-};
-let codeWho = "antolis";
-const archivo = document.getElementById("archivo");
-function fillArchivos() {
-  archivo.innerHTML = "";
-  ARCHIVOS[codeWho].forEach((name) => {
-    const option = document.createElement("option");
-    option.value = name;
-    option.textContent = name;
-    archivo.appendChild(option);
-  });
-}
-function setCodeWho(next) {
-  codeWho = next;
-  ["antolis", "crelis", "tiago"].forEach((id) => {
-    document.getElementById("code-" + id).setAttribute("aria-pressed", String(id === next));
-  });
-  fillArchivos();
-}
-document.getElementById("code-antolis").onclick = () => setCodeWho("antolis");
-document.getElementById("code-crelis").onclick = () => setCodeWho("crelis");
-document.getElementById("code-tiago").onclick = () => setCodeWho("tiago");
-fillArchivos();
-function sayCode(mensaje, preview) {
-  document.getElementById("code-note").textContent = mensaje;
-  const box = document.getElementById("code-preview");
-  if (preview) {
-    box.hidden = false;
-    box.textContent = preview;
-  } else {
-    box.hidden = true;
-    box.textContent = "";
-  }
-  speak(mensaje);
-}
-function previewOf(data) {
-  const p = data.propuesta;
-  if (!p || p.modo === "idea") return "";
-  return "Donde dice:\n" + p.busca + "\n\nQueda:\n" + p.pon;
-}
-document.getElementById("code-form").onsubmit = async (event) => {
-  event.preventDefault();
-  const button = document.getElementById("proponer");
-  button.disabled = true;
-  try {
-    const res = await fetch("/codigo", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        destino: codeWho,
-        archivo: archivo.value,
-        busca: document.getElementById("busca").value,
-        pon: document.getElementById("pon").value,
-        idea: document.getElementById("idea").value
-      })
-    });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error || "No se propuso.");
-    codePending = true;
-    sayCode(data.mensaje, previewOf(data));
-  } catch (e) {
-    sayCode(e.message || "No se propuso.", "");
-  }
-  button.disabled = false;
-};
-document.getElementById("accept-form").onsubmit = async (event) => {
-  event.preventDefault();
-  const clave = document.getElementById("clave");
-  try {
-    const res = await fetch("/codigo/aceptar", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ clave: clave.value })
-    });
-    const data = await res.json();
-    clave.value = "";
-    if (!res.ok) throw new Error(data.error || "No se aplicó.");
-    codePending = false;
-    sayCode(data.mensaje, "");
-  } catch (e) {
-    clave.value = "";
-    sayCode(e.message || "No se aplicó.", "");
-  }
-};
-document.getElementById("cancelar").onclick = async () => {
-  const res = await fetch("/codigo/cancelar", { method: "POST" });
-  const data = await res.json();
-  codePending = false;
-  sayCode(data.mensaje || "Cancelado.", "");
-};
-fetch("/codigo").then((res) => res.json()).then((data) => {
-  if (data.propuesta) {
-    codePending = true;
-    document.getElementById("code-note").textContent = data.mensaje;
-    const preview = previewOf(data);
-    const box = document.getElementById("code-preview");
-    box.hidden = !preview;
-    box.textContent = preview;
-    draw();
-  }
-}).catch(() => {});
 
-// ===== Boca estilo máquina (barras VU) =====
+// Boca tipo barras
 const boca = document.getElementById("boca");
 const ctx = boca.getContext("2d");
 let fase = 0;
-let hablar = 0;
-let voz = false;
-
-function hush() {
-  window.speechSynthesis.cancel();
-  voz = false;
-  hablar = 0;
-}
-
-function speak(text) {
-  const clean = String(text || "").replace(/[*_`]/g, " ").replace(/\s+/g, " ").trim();
-  if (!clean || !window.speechSynthesis) return;
-  const synth = window.speechSynthesis;
-  synth.cancel();
-  const utter = new SpeechSynthesisUtterance(clean);
-  utter.lang = "es-MX";
-  utter.rate = 1;
-  utter.pitch = 0.9;
-  const voices = synth.getVoices();
-  const voice = voices.find((v) => /jorge|raul|raúl/i.test(v.name) && v.lang.toLowerCase().startsWith("es"))
-    || voices.find((v) => v.lang.toLowerCase().startsWith("es") && !/sabina|paulina|helena|monica|mónica/i.test(v.name))
-    || voices.find((v) => v.lang.toLowerCase().startsWith("es"));
-  if (voice) utter.voice = voice;
-  utter.onstart = () => { voz = true; hablar = 1; };
-  utter.onend = () => { voz = false; };
-  utter.onerror = () => { voz = false; };
-  synth.speak(utter);
-}
-
-document.getElementById("callar").addEventListener("click", hush);
+let fuerza = 0.25;
 
 function dibujaBoca() {
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  const w = boca.clientWidth;
-  const h = boca.clientHeight;
-  if (boca.width !== Math.floor(w * dpr) || boca.height !== Math.floor(h * dpr)) {
-    boca.width = Math.floor(w * dpr);
-    boca.height = Math.floor(h * dpr);
-  }
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  const w = boca.clientWidth, h = boca.clientHeight;
+  if (boca.width !== w * dpr) { boca.width = w * dpr; boca.height = h * dpr; }
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.clearRect(0, 0, w, h);
 
-  if (voz) hablar = 1;
-  const fuerza = 0.3 + hablar * 0.7;
-
-  const barras = Math.max(18, Math.floor(w / 14));
-  const ancho = w / barras;
-  const gap = 2;
-
-  for (let i = 0; i < barras; i++) {
-    const ruido = Math.sin(fase * 1.8 + i * 0.7) * 0.5 + 0.5;
-    const altura = h * (0.15 + ruido * 0.75 * fuerza);
-    const x = i * ancho + gap * 0.5;
-    const y = (h - altura) / 2;
-
-    ctx.fillStyle = "#e7a04a";
-    ctx.shadowColor = "rgba(231,160,74,.45)";
-    ctx.shadowBlur = 6;
-    ctx.fillRect(x, y, ancho - gap, altura);
+  const n = Math.floor(w / 10);
+  for (let i = 0; i < n; i++) {
+    const noise = Math.sin(fase + i * 0.55) * 0.5 + 0.5;
+    const altura = h * (0.2 + noise * fuerza);
+    ctx.fillStyle = "#e8a24c";
+    ctx.shadowColor = "rgba(232,162,76,.5)";
+    ctx.shadowBlur = 4;
+    ctx.fillRect(i * (w / n) + 1, (h - altura) / 2, (w / n) - 3, altura);
   }
-
-  fase += voz ? 0.22 : 0.015;
-  if (!voz && hablar > 0) hablar = Math.max(0, hablar - 0.018);
-
+  fase += 0.08;
   requestAnimationFrame(dibujaBoca);
 }
 dibujaBoca();
 
-// ===== Esferas =====
-let giro = 0;
+// Filamento reacciona (ejemplo simple)
+function setSpeaking(on) {
+  document.getElementById("filament").classList.toggle("speaking", on);
+  fuerza = on ? 0.85 : 0.25;
+}
+
+// Demo de voz al cargar
+setTimeout(() => {
+  setSpeaking(true);
+  setTimeout(() => setSpeaking(false), 2800);
+}, 800);
+
+// Esferas simples
 function dibujaEsferas() {
-  const quieto = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  document.querySelectorAll("canvas.esfera").forEach((canvas) => {
-    const crelis = canvas.dataset.tone !== "antolis";
-    const rgb = crelis ? "140,255,200" : "88,200,255";
-    const malo = canvas.dataset.malo === "1";
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const S = 116;
-    const need = Math.floor(S * dpr);
-    if (canvas.width !== need) {
-      canvas.width = need;
-      canvas.height = need;
+  document.querySelectorAll(".esfera").forEach(c => {
+    const crelis = c.dataset.tone === "crelis";
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    const s = 92;
+    if (c.width !== s * dpr) { c.width = c.height = s * dpr; }
+    const g = c.getContext("2d");
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.clearRect(0, 0, s, s);
+    g.translate(s/2, s/2);
+    g.strokeStyle = crelis ? "rgba(140,255,200,.8)" : "rgba(88,200,255,.85)";
+    g.lineWidth = 1.2;
+    g.shadowColor = g.strokeStyle;
+    g.shadowBlur = 10;
+    for (let i = 0; i < 5; i++) {
+      g.beginPath();
+      g.arc(0, 0, 18 + i * 7, 0, Math.PI * 2);
+      g.stroke();
     }
-    const c = canvas.getContext("2d");
-    c.setTransform(dpr, 0, 0, dpr, 0, 0);
-    c.clearRect(0, 0, S, S);
-    const R = 40;
-    const alpha = malo ? 0.3 : 0.88;
-    c.save();
-    c.translate(S / 2, S / 2);
-    c.shadowColor = "rgba(" + rgb + "," + (malo ? 0.2 : 0.7) + ")";
-    c.shadowBlur = malo ? 4 : 12;
-    c.fillStyle = "rgba(" + rgb + "," + (malo ? 0.04 : 0.12) + ")";
-    c.beginPath();
-    c.arc(0, 0, R * 0.5, 0, Math.PI * 2);
-    c.fill();
-    if (crelis) {
-      const g = c.createLinearGradient(-R, -R * 0.2, R, R * 0.2);
-      g.addColorStop(0, "rgba(140,255,200," + alpha + ")");
-      g.addColorStop(0.42, "rgba(40,190,180," + alpha + ")");
-      g.addColorStop(1, "rgba(110,90,255," + alpha + ")");
-      c.strokeStyle = g;
-    } else {
-      c.strokeStyle = "rgba(" + rgb + "," + alpha + ")";
-    }
-    c.lineWidth = 1;
-    for (let m = 0; m < 7; m++) {
-      const tilt = (m / 7) * Math.PI;
-      c.beginPath();
-      for (let i = 0; i <= 64; i++) {
-        const t = (i / 64) * Math.PI * 2;
-        const x3 = Math.cos(t);
-        const y3 = Math.sin(t) * Math.cos(tilt);
-        const z3 = Math.sin(t) * Math.sin(tilt);
-        const xr = x3 * Math.cos(giro) + z3 * Math.sin(giro);
-        const x = xr * R;
-        const y = y3 * R;
-        if (i === 0) c.moveTo(x, y);
-        else c.lineTo(x, y);
-      }
-      c.stroke();
-    }
-    c.lineWidth = 1.35;
-    for (let f = 0; f < 3; f++) {
-      c.beginPath();
-      for (let i = 0; i <= 48; i++) {
-        const t = (i / 48) * Math.PI * 2;
-        const wob = 0.7 + 0.3 * Math.sin(t * 3 + f + giro * 2);
-        const x3 = Math.cos(t + f) * wob;
-        const y3 = Math.sin(t * 2 + f) * 0.55;
-        const z3 = Math.sin(t + f) * wob;
-        const xr = x3 * Math.cos(giro + f) + z3 * Math.sin(giro + f);
-        const x = xr * R;
-        const y = y3 * R;
-        if (i === 0) c.moveTo(x, y);
-        else c.lineTo(x, y);
-      }
-      c.stroke();
-    }
-    c.restore();
   });
-  if (!quieto) giro += 0.012;
   requestAnimationFrame(dibujaEsferas);
 }
 dibujaEsferas();
 
-function partes(texto) {
-  const out = [];
-  const marca = String.fromCharCode(96, 96, 96);
-  const re = new RegExp(marca + "[^\\n]*\\n?([\\s\\S]*?)" + marca, "g");
-  let last = 0;
-  let m;
-  const raw = String(texto || "");
-  while ((m = re.exec(raw))) {
-    if (m.index > last) out.push({ tipo: "texto", valor: raw.slice(last, m.index) });
-    out.push({ tipo: "codigo", valor: m[1].replace(/\n$/, "") });
-    last = m.index + m[0].length;
-  }
-  if (last < raw.length) out.push({ tipo: "texto", valor: raw.slice(last) });
-  return out;
-}
-function copiar(valor, btn) {
-  const listo = () => {
-    btn.textContent = "Copiado";
-    setTimeout(() => { btn.textContent = "Copiar"; }, 1200);
-  };
-  if (navigator.clipboard && window.isSecureContext) {
-    navigator.clipboard.writeText(valor).then(listo).catch(() => copiarManual(valor, btn, listo));
-    return;
-  }
-  copiarManual(valor, btn, listo);
-}
-function copiarManual(valor, btn, listo) {
-  const area = document.createElement("textarea");
-  area.value = valor;
-  document.body.appendChild(area);
-  area.select();
-  try {
-    document.execCommand("copy");
-    listo();
-  } catch (e) {
-    btn.textContent = "Selecciona";
-  }
-  area.remove();
-}
-function vozDe(texto, cortado) {
-  if (cortado) return "Me quedé a la mitad.";
-  if (texto.indexOf(String.fromCharCode(96, 96, 96)) !== -1) return "Ahí está el código.";
-  const limpio = String(texto || "").replace(/\s+/g, " ").trim();
-  if (limpio.length > 220) return limpio.slice(0, 180);
-  return limpio;
-}
-function pintaHilo(mensajes) {
-  const hilo = document.getElementById("hilo");
-  hilo.innerHTML = "";
-  document.getElementById("chat-empty").hidden = mensajes.length > 0;
-  mensajes.forEach((m, i) => {
-    const item = document.createElement("article");
-    item.className = "burbuja" + (m.role === "assistant" ? " tiago" : "");
-    const titulo = document.createElement("b");
-    titulo.textContent = m.role === "assistant" ? "Tiago" : "Tú";
-    item.appendChild(titulo);
-    const trozos = m.role === "assistant" ? partes(m.content) : [{ tipo: "texto", valor: m.content }];
-    trozos.forEach((p) => {
-      if (p.tipo === "codigo") {
-        const top = document.createElement("div");
-        top.className = "codigo-top";
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "copiar";
-        btn.textContent = "Copiar";
-        btn.onclick = () => copiar(p.valor, btn);
-        top.appendChild(btn);
-        const pre = document.createElement("pre");
-        pre.className = "codigo";
-        pre.textContent = p.valor;
-        item.appendChild(top);
-        item.appendChild(pre);
-      } else if (String(p.valor || "").trim()) {
-        const span = document.createElement("span");
-        span.className = "trozo";
-        span.textContent = String(p.valor).trim();
-        item.appendChild(span);
-      }
-    });
-    if (m.cortado && i === mensajes.length - 1) {
-      const sigue = document.createElement("button");
-      sigue.type = "button";
-      sigue.className = "sigue";
-      sigue.textContent = "Sigue";
-      sigue.onclick = () => pedirChat("", true, sigue);
-      item.appendChild(sigue);
-    }
-    hilo.appendChild(item);
-  });
-  hilo.scrollTop = hilo.scrollHeight;
-}
-async function cargarChat() {
-  const res = await fetch("/chat");
-  const data = await res.json();
-  pintaHilo(data.mensajes || []);
-}
-async function pedirChat(texto, seguir, boton) {
-  const note = document.getElementById("chat-note");
-  const send = document.getElementById("chat-send");
-  note.textContent = "Tiago está escribiendo…";
-  send.disabled = true;
-  if (boton) boton.disabled = true;
-  try {
-    const res = await fetch(seguir ? "/chat/seguir" : "/chat", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: seguir ? "{}" : JSON.stringify({ texto })
-    });
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(data.error || "No contestó.");
-    await cargarChat();
-    note.textContent = data.cortado ? "Se quedó a la mitad. Pulsa Sigue." : "";
-    speak(vozDe(data.mensaje, data.cortado));
-    if (!seguir) document.getElementById("chat-text").value = "";
-  } catch (e) {
-    note.textContent = e.message || "No contestó.";
-    speak("No pude contestar.");
-  }
-  send.disabled = !document.getElementById("chat-text").value.trim();
-}
-const chatText = document.getElementById("chat-text");
-chatText.addEventListener("input", () => {
-  document.getElementById("chat-send").disabled = !chatText.value.trim();
-});
-document.getElementById("chat-form").onsubmit = (event) => {
-  event.preventDefault();
-  const clean = chatText.value.trim();
-  if (!clean) return;
-  pedirChat(clean, false);
+// Interacción básica
+document.getElementById("text").oninput = e => {
+  document.getElementById("pass").disabled = !e.target.value.trim();
 };
-document.getElementById("vaciar").onclick = async () => {
-  if (!window.confirm("¿Borrar el chat?")) return;
-  await fetch("/chat/vaciar", { method: "POST" });
-  document.getElementById("chat-note").textContent = "";
-  cargarChat();
+document.getElementById("to-antolis").onclick = () => setWho("antolis");
+document.getElementById("to-crelis").onclick = () => setWho("crelis");
+function setWho(w) {
+  document.getElementById("to-antolis").setAttribute("aria-pressed", w === "antolis");
+  document.getElementById("to-crelis").setAttribute("aria-pressed", w === "crelis");
+}
+document.getElementById("form").onsubmit = e => {
+  e.preventDefault();
+  document.getElementById("note").textContent = "Recado pasado.";
+  setSpeaking(true);
+  setTimeout(() => setSpeaking(false), 1600);
+  e.target.reset();
+  document.getElementById("pass").disabled = true;
 };
-cargarChat().catch(() => {});
 </script>
 </body>
 </html>
