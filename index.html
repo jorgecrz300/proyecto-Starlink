@@ -13,10 +13,11 @@ html, body {
   background: #f4f1ec;
   color: #1a1814;
   font-family: "Outfit", system-ui, sans-serif;
+  overflow: hidden;
 }
-body { display: flex; min-height: 100dvh; }
-.app { display: flex; flex: 1; min-height: 100dvh; width: 100%; }
-@media (max-width: 899px) { .app { flex-direction: column; } }
+body { display: flex; height: 100dvh; }
+.app { display: flex; flex: 1; height: 100dvh; width: 100%; }
+@media (max-width: 899px) { .app { flex-direction: column; overflow: auto; } }
 
 .filament {
   position: relative; height: 36px; background: #0e0c0a; overflow: hidden; flex-shrink: 0;
@@ -32,16 +33,16 @@ body { display: flex; min-height: 100dvh; }
 .sidebar { display: none; }
 @media (min-width: 900px) {
   .sidebar {
-    display: flex; flex-direction: column; width: 260px; background: white;
-    border-right: 1px solid #e8e2d8; padding: 36px 20px; flex-shrink: 0; min-height: 100dvh;
+    display: flex; flex-direction: column; width: 240px; background: white;
+    border-right: 1px solid #e8e2d8; padding: 28px 16px; flex-shrink: 0; height: 100dvh; overflow-y: auto;
   }
   .sidebar h2 {
-    margin: 0 0 28px 12px; font-size: 13px; letter-spacing: .16em;
+    margin: 0 0 24px 8px; font-size: 13px; letter-spacing: .16em;
     text-transform: uppercase; color: #7a7268; font-weight: 600;
   }
 }
 
-.main { flex: 1; display: flex; flex-direction: column; min-width: 0; min-height: 100dvh; position: relative; }
+.main { flex: 1; display: flex; flex-direction: column; min-width: 0; height: 100dvh; position: relative; overflow: hidden; }
 
 .topbar { display: flex; align-items: center; padding: 12px 16px 8px; gap: 12px; flex-shrink: 0; }
 @media (min-width: 900px) { .topbar { display: none; } }
@@ -53,20 +54,19 @@ body { display: flex; min-height: 100dvh; }
 .burger span { display: block; width: 18px; height: 2px; background: #1a1814; border-radius: 2px; }
 .topbar h1 { margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
 
-/* Esfera pequeña superior derecha */
 .mini-sphere {
   position: absolute;
-  top: 16px;
-  right: 20px;
-  width: 72px;
-  height: 72px;
+  top: 12px;
+  right: 16px;
+  width: 64px;
+  height: 64px;
   z-index: 5;
   display: none;
   pointer-events: none;
 }
 .mini-sphere.show { display: block; }
 @media (min-width: 900px) {
-  .mini-sphere { top: 24px; right: 32px; width: 88px; height: 88px; }
+  .mini-sphere { top: 20px; right: 24px; width: 80px; height: 80px; }
 }
 
 .menu {
@@ -86,23 +86,30 @@ body { display: flex; min-height: 100dvh; }
   text-transform: uppercase; color: #7a7268; font-weight: 600;
 }
 .menu-item, .side-item {
-  display: block; width: 100%; text-align: left; padding: 14px 12px; border: none;
-  background: transparent; border-radius: 12px; font-size: 16px; font-weight: 500;
-  cursor: pointer; margin-bottom: 4px;
+  display: block; width: 100%; text-align: left; padding: 12px 10px; border: none;
+  background: transparent; border-radius: 12px; font-size: 15px; font-weight: 500;
+  cursor: pointer; margin-bottom: 2px;
 }
 .menu-item:hover, .menu-item.on, .side-item:hover, .side-item.on { background: #f4f1ec; }
 .menu-item small, .side-item small {
   display: block; font-size: 12px; color: #7a7268; font-weight: 400; margin-top: 2px;
 }
 
-.content { flex: 1; padding: 8px 16px 16px; display: flex; flex-direction: column; min-height: 0; }
-@media (min-width: 900px) { .content { padding: 40px 48px; } }
+.content {
+  flex: 1;
+  padding: 12px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: auto;
+}
+@media (min-width: 900px) { .content { padding: 32px 40px 24px; } }
 .section { display: none; flex: 1; flex-direction: column; min-height: 0; }
 .section.on { display: flex; }
 
 .card {
-  background: white; border-radius: 20px; padding: 24px; margin-bottom: 16px;
-  box-shadow: 0 2px 8px rgba(0,0,0,.04); max-width: 680px;
+  background: white; border-radius: 20px; padding: 20px; margin-bottom: 16px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.04); max-width: 640px;
 }
 .card h3 { margin: 0 0 6px; font-size: 18px; font-weight: 600; }
 .card p { margin: 0; color: #7a7268; font-size: 14px; }
@@ -110,8 +117,7 @@ body { display: flex; min-height: 100dvh; }
 .wheel-wrap {
   display: flex; justify-content: center; align-items: center; flex: 1;
 }
-#wheel { width: 240px; height: 240px; }
-@media (min-width: 900px) { #wheel { width: 320px; height: 320px; } }
+#wheel { width: min(280px, 70vw); height: min(280px, 70vw); }
 
 .switch { display: flex; background: #f4f1ec; border-radius: 14px; padding: 4px; margin: 16px 0; }
 .switch button {
@@ -124,7 +130,7 @@ textarea, select, input[type="password"] {
   width: 100%; border: none; background: #f8f6f3; border-radius: 14px;
   padding: 14px; font: inherit; margin-bottom: 10px;
 }
-textarea { min-height: 100px; resize: vertical; }
+textarea { min-height: 90px; resize: vertical; }
 
 .btn {
   width: 100%; background: #1a1814; color: white; border: none; border-radius: 14px;
@@ -135,24 +141,24 @@ textarea { min-height: 100px; resize: vertical; }
 
 .chat-view {
   display: flex; flex-direction: column; flex: 1; min-height: 0; background: white;
-  border-radius: 20px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,.04); max-width: 800px;
+  border-radius: 20px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,.04); max-width: 760px;
 }
 .chat-messages {
-  flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 10px;
+  flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 8px;
 }
 .msg {
-  max-width: 70%; padding: 10px 14px; border-radius: 18px; font-size: 15px;
+  max-width: 75%; padding: 10px 14px; border-radius: 18px; font-size: 15px;
   line-height: 1.4; word-wrap: break-word;
 }
 .msg.user { align-self: flex-end; background: #1a1814; color: white; border-bottom-right-radius: 6px; }
 .msg.tiago { align-self: flex-start; background: #f0ebe4; color: #1a1814; border-bottom-left-radius: 6px; }
-.chat-input { display: flex; gap: 8px; padding: 12px 16px; border-top: 1px solid #eee; background: white; }
+.chat-input { display: flex; gap: 8px; padding: 10px 12px; border-top: 1px solid #eee; background: white; }
 .chat-input textarea {
-  flex: 1; min-height: 44px; max-height: 120px; margin: 0; border-radius: 22px;
-  padding: 12px 16px; resize: none;
+  flex: 1; min-height: 42px; max-height: 100px; margin: 0; border-radius: 22px;
+  padding: 10px 14px; resize: none;
 }
 .chat-input button {
-  width: 44px; height: 44px; border-radius: 50%; background: #1a1814; color: white;
+  width: 42px; height: 42px; border-radius: 50%; background: #1a1814; color: white;
   border: none; font-size: 18px; cursor: pointer; flex-shrink: 0;
 }
 .chat-input button:disabled { opacity: .4; }
@@ -275,32 +281,29 @@ function setSection(id, title) {
   document.querySelectorAll(".menu-item, .side-item").forEach(b => b.classList.remove("on"));
   document.querySelectorAll(`[data-section="${id}"]`).forEach(b => b.classList.add("on"));
   menu.classList.remove("open");
-
-  // Mostrar mini esfera solo fuera de inicio
   miniSphere.classList.toggle("show", id !== "inicio");
 }
 document.querySelectorAll(".menu-item, .side-item").forEach(btn => {
   btn.onclick = () => setSection(btn.dataset.section, btn.childNodes[0].textContent.trim());
 });
 
-// ===== Esfera naranja + líquido negro =====
 let speaking = false;
 let energy = 0;
 let time = 0;
-
 function setSpeaking(on) { speaking = on; }
 
 function drawSphereOn(canvas, size) {
   const ctx = canvas.getContext("2d");
   const dpr = Math.min(devicePixelRatio || 1, 2);
-  if (canvas.width !== Math.floor(size * dpr)) {
-    canvas.width = canvas.height = Math.floor(size * dpr);
+  const s = Math.floor(size);
+  if (canvas.width !== Math.floor(s * dpr)) {
+    canvas.width = canvas.height = Math.floor(s * dpr);
   }
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  ctx.clearRect(0, 0, size, size);
+  ctx.clearRect(0, 0, s, s);
 
-  const cx = size / 2, cy = size / 2;
-  const R = size * 0.38;
+  const cx = s / 2, cy = s / 2;
+  const R = s * 0.38;
 
   const grad = ctx.createRadialGradient(cx - R*0.3, cy - R*0.3, R*0.1, cx, cy, R);
   grad.addColorStop(0, "#ffb84d");
@@ -316,15 +319,14 @@ function drawSphereOn(canvas, size) {
   ctx.fillStyle = "rgba(255,255,255,.18)";
   ctx.fill();
 
-  energy += (speaking ? 1 : 0 - energy) * 0.08;
+  energy += ((speaking ? 1 : 0) - energy) * 0.08;
   const liquidR = R * 0.48;
-  const bubbles = size > 100 ? 14 : 8;
+  const bubbles = s > 120 ? 14 : 7;
 
   ctx.save();
   ctx.beginPath();
   ctx.arc(cx, cy, liquidR, 0, Math.PI * 2);
   ctx.clip();
-
   ctx.fillStyle = "#111";
   ctx.fillRect(cx - liquidR, cy - liquidR, liquidR * 2, liquidR * 2);
 
@@ -334,13 +336,12 @@ function drawSphereOn(canvas, size) {
     const rise = speaking ? (Math.sin(phase) * 0.5 + 0.5) : 0.15;
     const by = cy + liquidR * 0.6 - rise * liquidR * 1.1 * (0.4 + energy);
     const bx = cx + Math.sin(i * 2.1 + time * 0.3) * liquidR * 0.55;
-    const br = (size > 100 ? 3 : 1.8) + (i % 4) * (size > 100 ? 1.8 : 1) + energy * (size > 100 ? 4 : 2);
+    const br = (s > 120 ? 3 : 1.6) + (i % 4) * (s > 120 ? 1.6 : 0.9) + energy * (s > 120 ? 3.5 : 1.8);
 
     ctx.beginPath();
     ctx.arc(bx, by, br, 0, Math.PI * 2);
     ctx.fillStyle = `rgba(30,30,30,${0.6 + energy * 0.4})`;
     ctx.fill();
-
     ctx.beginPath();
     ctx.arc(bx - br*0.3, by - br*0.3, br*0.35, 0, Math.PI * 2);
     ctx.fillStyle = `rgba(80,80,80,${0.4 + energy * 0.5})`;
@@ -348,7 +349,7 @@ function drawSphereOn(canvas, size) {
   }
 
   ctx.beginPath();
-  const wave = energy * (size > 100 ? 8 : 4);
+  const wave = energy * (s > 120 ? 7 : 3.5);
   for (let x = -liquidR; x <= liquidR; x += 2) {
     const y = cy + Math.sin(x * 0.08 + time * 3) * wave * 0.6 + Math.sin(x * 0.15 + time * 1.5) * wave * 0.3;
     if (x === -liquidR) ctx.moveTo(cx + x, y);
@@ -359,7 +360,6 @@ function drawSphereOn(canvas, size) {
   ctx.closePath();
   ctx.fillStyle = "#0a0a0a";
   ctx.fill();
-
   ctx.restore();
 
   ctx.beginPath();
@@ -374,7 +374,7 @@ const miniWheel = document.getElementById("mini-wheel");
 
 function animate() {
   const bigSize = bigWheel.clientWidth || 240;
-  const miniSize = miniWheel.clientWidth || 72;
+  const miniSize = miniWheel.clientWidth || 64;
   drawSphereOn(bigWheel, bigSize);
   drawSphereOn(miniWheel, miniSize);
   time += 0.04;
@@ -413,25 +413,22 @@ const messages = document.getElementById("messages");
 chatText.oninput = () => {
   chatSend.disabled = !chatText.value.trim();
   chatText.style.height = "auto";
-  chatText.style.height = Math.min(chatText.scrollHeight, 120) + "px";
+  chatText.style.height = Math.min(chatText.scrollHeight, 100) + "px";
 };
 
 document.getElementById("chat-form").onsubmit = (e) => {
   e.preventDefault();
   const text = chatText.value.trim();
   if (!text) return;
-
   const userMsg = document.createElement("div");
   userMsg.className = "msg user";
   userMsg.textContent = text;
   messages.appendChild(userMsg);
-
   chatText.value = "";
   chatText.style.height = "auto";
   chatSend.disabled = true;
   messages.scrollTop = messages.scrollHeight;
   pulseSpeak();
-
   setTimeout(() => {
     const botMsg = document.createElement("div");
     botMsg.className = "msg tiago";
