@@ -37,8 +37,12 @@ body { display: flex; height: 100dvh; }
     border-right: 1px solid #e8e2d8; padding: 28px 16px; flex-shrink: 0; height: 100dvh; overflow-y: auto;
   }
   .sidebar h2 {
-    margin: 0 0 24px 8px; font-size: 13px; letter-spacing: .16em;
-    text-transform: uppercase; color: #7a7268; font-weight: 600;
+    margin: 0 0 28px 8px;
+    font-size: 18px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: #1a1814;
+    font-weight: 700;
   }
 }
 
@@ -108,8 +112,8 @@ body { display: flex; height: 100dvh; }
 .section.on { display: flex; }
 
 .card {
-  background: white; border-radius: 20px; padding: 20px; margin-bottom: 16px;
-  box-shadow: 0 2px 8px rgba(0,0,0,.04); max-width: 640px;
+  background: white; border-radius: 20px; padding: 24px; margin-bottom: 16px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.04); width: 100%; max-width: 720px;
 }
 .card h3 { margin: 0 0 6px; font-size: 18px; font-weight: 600; }
 .card p { margin: 0; color: #7a7268; font-size: 14px; }
@@ -117,7 +121,7 @@ body { display: flex; height: 100dvh; }
 .wave-wrap {
   display: flex; justify-content: center; align-items: center; flex: 1;
 }
-#wave { width: min(520px, 90vw); height: 140px; }
+#wave { width: min(560px, 90vw); height: 160px; }
 
 .switch { display: flex; background: #f4f1ec; border-radius: 14px; padding: 4px; margin: 16px 0; }
 .switch button {
@@ -141,7 +145,7 @@ textarea { min-height: 90px; resize: vertical; }
 
 .chat-view {
   display: flex; flex-direction: column; flex: 1; min-height: 0; background: white;
-  border-radius: 20px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,.04); max-width: 760px;
+  border-radius: 20px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,.04); width: 100%; max-width: 800px;
 }
 .chat-messages {
   flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 8px;
@@ -169,12 +173,10 @@ textarea { min-height: 90px; resize: vertical; }
 
 <div class="app">
   <aside class="sidebar">
-    <h2>Tiago</h2>
+    <h2>TIAGO</h2>
     <button class="side-item on" data-section="inicio">Inicio<small>Resumen</small></button>
-    <button class="side-item" data-section="recado">Recado<small>Pasar a Antolis o Crelis</small></button>
     <button class="side-item" data-section="codigo">Código<small>Proponer cambios</small></button>
     <button class="side-item" data-section="chat">Chat<small>Hablar con Tiago</small></button>
-    <button class="side-item" data-section="telefono">Teléfono<small>Después</small></button>
   </aside>
 
   <div class="main">
@@ -191,29 +193,14 @@ textarea { min-height: 90px; resize: vertical; }
       <div class="menu-panel">
         <h2>Secciones</h2>
         <button class="menu-item on" data-section="inicio">Inicio<small>Resumen</small></button>
-        <button class="menu-item" data-section="recado">Recado<small>Pasar a Antolis o Crelis</small></button>
         <button class="menu-item" data-section="codigo">Código<small>Proponer cambios</small></button>
         <button class="menu-item" data-section="chat">Chat<small>Hablar con Tiago</small></button>
-        <button class="menu-item" data-section="telefono">Teléfono<small>Después</small></button>
       </div>
     </div>
 
     <div class="content">
       <section class="section on" id="sec-inicio">
         <div class="wave-wrap"><canvas id="wave"></canvas></div>
-      </section>
-
-      <section class="section" id="sec-recado">
-        <div class="card">
-          <h3>Nuevo recado</h3>
-          <div class="switch">
-            <button class="on" id="to-a">Antolis</button>
-            <button id="to-c">Crelis</button>
-          </div>
-          <textarea id="recado-text" placeholder="Escribe el mensaje…"></textarea>
-          <button class="btn" id="recado-send" disabled>Pasar</button>
-          <p class="note" id="recado-note"></p>
-        </div>
       </section>
 
       <section class="section" id="sec-codigo">
@@ -242,13 +229,6 @@ textarea { min-height: 90px; resize: vertical; }
             <textarea id="chat-text" placeholder="Escribe un mensaje…" rows="1"></textarea>
             <button type="submit" id="chat-send" disabled>↑</button>
           </form>
-        </div>
-      </section>
-
-      <section class="section" id="sec-telefono">
-        <div class="card">
-          <h3>Teléfono</h3>
-          <p>Linterna, volumen, abrir apps, silencio de clase. Entra cuando el servidor exista.</p>
         </div>
       </section>
     </div>
@@ -287,7 +267,6 @@ document.querySelectorAll(".menu-item, .side-item").forEach(btn => {
   btn.onclick = () => setSection(btn.dataset.section, btn.childNodes[0].textContent.trim());
 });
 
-// ===== Onda de líneas =====
 let speaking = false;
 let energy = 0.15;
 let phase = 0;
@@ -315,7 +294,6 @@ function drawWave(canvas) {
 
   for (let i = 0; i < bars; i++) {
     const t = i / bars;
-    // Forma de onda tipo visualizador
     const wave1 = Math.sin(phase + t * 18) * 0.5;
     const wave2 = Math.sin(phase * 1.6 + t * 32) * 0.35;
     const wave3 = Math.sin(phase * 0.7 + t * 9) * 0.25;
@@ -346,25 +324,6 @@ function pulseSpeak() {
   setSpeaking(true);
   setTimeout(() => setSpeaking(false), 2200);
 }
-
-const recadoText = document.getElementById("recado-text");
-const recadoSend = document.getElementById("recado-send");
-recadoText.oninput = () => recadoSend.disabled = !recadoText.value.trim();
-document.getElementById("to-a").onclick = () => {
-  document.getElementById("to-a").classList.add("on");
-  document.getElementById("to-c").classList.remove("on");
-};
-document.getElementById("to-c").onclick = () => {
-  document.getElementById("to-c").classList.add("on");
-  document.getElementById("to-a").classList.remove("on");
-};
-recadoSend.onclick = () => {
-  document.getElementById("recado-note").textContent = "Recado pasado.";
-  recadoText.value = "";
-  recadoSend.disabled = true;
-  pulseSpeak();
-  setTimeout(() => document.getElementById("recado-note").textContent = "", 1800);
-};
 
 const chatText = document.getElementById("chat-text");
 const chatSend = document.getElementById("chat-send");
