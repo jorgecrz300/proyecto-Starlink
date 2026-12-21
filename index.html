@@ -1,12 +1,37 @@
+</html>
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
-	<style>
-		body { background-color: black; }
-		h1 { color: #e7a04a; }
-	</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Página con botón de color cambiante</title>
+    <style>
+        body {
+            background-color: #f2f2f2;
+            font-family: Arial, sans-serif;
+        }
+        .boton {
+            background-color: #007bff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            padding: 10px 20px;
+            font-size: 16px;
+            color: #fff;
+            transition: background-color 0.3s ease;
+        }
+        .boton:hover {
+            background-color: #0069d9;
+        }
+    </style>
 </head>
 <body>
-	<h1>Hola Jorge</h1>
+    <button class="boton">Presiona aquí</button>
+    <script>
+        const boton = document.querySelector('.boton');
+        boton.addEventListener('click', function() {
+            boton.style.background = `#${Math.floor(Math.random() * 16777215) + 1}ff`;
+        });
+    </script>
 </body>
 </html>
